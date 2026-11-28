@@ -6,6 +6,7 @@ class Shop {
 
 public:
 
+    void buyNewItem() {}
     void smellItem() {}
 
 };

@@ -3,13 +3,13 @@
 #include "Resource.h"
 
 class Enemy: public Unit {
-    int moneyReward;
-    Resources dropResource;
-    int resourceDropChance;
+    int moneyReward = 0;
+    ResourcesType dropResource;
+    int resourceDropChance = 0;
     
 public:
-
-    void getCoins() {}
+    Enemy() {}
+    int dropCoins() { return moneyReward; }
     void rollDrop() {}
     /*
     Item Slots::randomChar() {
@@ -27,5 +27,7 @@ public:
     void attack()override {}
     void takeDamage(int d)override {}
 
+    ResourcesType getDropResource() { return dropResource; }
+    void setDropResource(ResourcesType dr) { dropResource = dr; }
 };
 

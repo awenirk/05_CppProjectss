@@ -3,6 +3,9 @@ using namespace std;
 
 #include "Hero.h"
 #include "Enemy.h"
+#include "Monster.h"
+#include "Shop.h"
+#include "Game.h"
 
 /*
 Гра представляє собою віртуальну мапу на які розташовані ігрові об’єкти (ресурси, ворогі...).
