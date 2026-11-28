@@ -25,7 +25,6 @@ public:
     */
 
     void attack()override {}
-    void takeDamage(int d)override {}
 
     ResourcesType getDropResource() { return dropResource; }
     void setDropResource(ResourcesType dr) { dropResource = dr; }

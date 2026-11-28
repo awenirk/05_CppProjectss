@@ -14,8 +14,8 @@ class Hero: public Unit {
         int level = 0;
         int experience = 0;
         int expToNextLevel = 0;
-        Level(int l, int e, int etnl): level(l), experience(e), expToNextLevel(etnl) {}
         Level(): level(0), experience(0), expToNextLevel(0) {}
+        Level(int l, int e, int etnl): level(l), experience(e), expToNextLevel(etnl) {}
         void levelUp(int xp) {
             level++;
             experience = xp;
@@ -34,16 +34,20 @@ public:
 #pragma region Constructors
     Hero() {}
     Hero(int c): Unit(), coins(c) {}
-    Hero(string n, int h, int mh, int s, int ms, int c):
-        Unit(n,h,mh,s,ms), coins(c) {}
+    Hero(string n, int hp, int maxhp, int stamina, int maxstamina, int c, int l1, int e1, int etnl1, int l2, int e2, int etnl2):
+        Unit(n,hp, maxhp, stamina, maxstamina), coins(c), furnaceLevel(l1,e1,etnl1), heroLevel(2,2,etnl2) {}
 #pragma endregion
 
-    void attack()override {}
-    void takeDamage(int d)override {}
+    void attack()override {
+        if (inventory.Sword == TOOL_NONE) {
+            cout << "Attack without weapon" << '\n';
+        }
+    }
     void heroLevelUp(int xp) {
         heroLevel.levelUp(xp);
-        maxHp += 10;
+        if (hp == maxHp) {
+            hp, maxHp += 10;
+        }
         maxStamina += 10;
     }
 };
-
