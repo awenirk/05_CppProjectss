@@ -11,15 +11,28 @@ class Hero: public Unit {
         Inventory(ToolsLevel s, ToolsLevel p, ToolsLevel a): Sword(s), Pickaxe(p), Axe(a) { }
     };
     struct Level {
-        int level = 0;
-        int experience = 0;
-        int expToNextLevel = 0;
+        int level;
+        int experience;
+        int expToNextLevel;
         Level(): level(0), experience(0), expToNextLevel(0) {}
         Level(int l, int e, int etnl): level(l), experience(e), expToNextLevel(etnl) {}
-        void levelUp(int xp) {
+        void levelUp() {
+            experience -= expToNextLevel;
             level++;
-            experience = xp;
             expToNextLevel *= 1.10;
+        }
+        bool addExperience(int xp) {
+            bool isUp = false;
+            if (xp <= 0) {
+                cout << "Error!" << '\n';
+                return isUp;
+            }
+            experience += xp;
+            while (experience >= expToNextLevel) {
+                isUp = true;
+                levelUp();
+            }
+            return isUp;
         }
     };
 
@@ -30,6 +43,12 @@ class Hero: public Unit {
     Level furnaceLevel;
     Level heroLevel;
     
+    void heroLevelUp() {
+        maxHp += 10;
+        hp = maxHp;
+        maxStamina += 10;
+        stamina = maxStamina;
+    }
 public:
 #pragma region Constructors
     Hero() {}
@@ -43,11 +62,30 @@ public:
             cout << "Attack without weapon" << '\n';
         }
     }
-    void heroLevelUp(int xp) {
-        heroLevel.levelUp(xp);
-        if (hp == maxHp) {
-            hp, maxHp += 10;
+
+    bool addXpToHero(int xp) {
+        if (heroLevel.addExperience(xp)) {
+            heroLevelUp();
+            return true;
         }
-        maxStamina += 10;
+        return false;
     }
+    bool addXpToFurnace(int xp) {
+        return furnaceLevel.addExperience(xp);
+    }
+
+    void addCoins(int coins) {
+        this->coins += coins;
+    }
+    bool spendCoins(int used) {
+        if (coins - used >= 0) {
+            coins -= used;
+            return true;
+        }
+        else return false;
+    }
+    int getCoins() { return coins; }
+
+
+
 };

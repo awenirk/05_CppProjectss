@@ -47,7 +47,7 @@ public:
             stamina -= used;
             return true;
         }
-        else { return false; }
+        else return false;
     }
     void recoverStamina(int recover) {
         if (stamina + recover < maxStamina)

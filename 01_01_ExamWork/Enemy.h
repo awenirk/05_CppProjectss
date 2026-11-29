@@ -4,13 +4,23 @@
 
 class Enemy: public Unit {
     int moneyReward = 0;
-    ResourcesType dropResource;
+    ResourcesType dropResource = RES_NONE;
     int resourceDropChance = 0;
     
 public:
-    Enemy() {}
+    Enemy(string n, int hp, int maxhp, int stamina, int maxstamina,
+        int moneyReward, ResourcesType dropResource, int resDropChance):
+        Unit(n, hp, maxhp, stamina, maxstamina),
+        moneyReward(moneyReward),
+        dropResource(dropResource),
+        resourceDropChance(resDropChance) {}
+
     int dropCoins() { return moneyReward; }
-    void rollDrop() {}
+    bool rollDrop() {
+        if (1 + rand() % 100 > resourceDropChance) {
+
+        }
+    }
     /*
     Item Slots::randomChar() {
         int temp = 1 + rand() % 100;
