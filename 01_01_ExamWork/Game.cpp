@@ -21,53 +21,61 @@ bool Game::mainMenu() {
     cout << "Welcome to my game, about solo leveling!\n";
     cout << "-=-=- Lets pick what we do next: -=-=-\n";
     cout << "1. Start game!\n";
-    cout << "2. Character\n";
+    cout << "2. Hero info\n";
     cout << "3. Full info\n";
     cout << "4. Inventory\n";
-    cout << "5. Locations\n";
+    cout << "5. Crafts\n";
+    cout << "6. Locations\n";
     cout << "0. Exit game\n";
     cout << "Enter your choice: ";
     try {
-        if (!(cin >> choice;))
+        if (!(cin >> choice))
             throw exception("Invalid input!");
     }
     catch (const exception& e) {
         cout << "Error! " << e.what() << '\n';
     }
-    cout << '\n';
+    Clear();
     switch (choice) {
     case 0: cout << "Bye bye!\n"; return false;
     case 1: break;
-    case 2: showHero(); break;
-    case 3: break;
+    case 2: showOnlyHero(); break;
+    case 3: showCharacter(); break;
     case 4: hero.AddResources(COAL, 10); break;
-    case 5: locationsMenu(); break;
+    case 5: break;
+    case 6: locationsMenu(); break;
     default: cout << "Error!\n"; break;
     }
-    cout << "Press enter to continue..."; cin;
+    cout << "Press enter to continue...";
+    _getch();
     Clear();
     return true;
 }
 
-void Game::showHero() const {
-    cout << "-=-=-=- Hero: -=-=-=-\n";
+void Game::showOnlyHero() const {
+    cout << "-=-=-=-=- Hero: -=-=-=-=-\n";
     hero.Show();
     cout << "-=-=-=-=-=-=-=-=-=-=-\n";
 }
-/*
 void Game::showCharacter() const {
-    hero.Show();
+    cout << "-=-=-=- Full info: -=-=-=-\n";
+    hero.ShowHero();
+    cout << "-=-=-=-=-=-=-=-=-=-=-\n";
 }
-*/
+void Game::showInventory() const {
+    cout << "-=-=-=- Inventory: -=-=-=-\n";
+    hero.ShowResources();
+    cout << "-=-=-=-=-=-=-=-=-=-=-\n";
+}
+
 void Game::locationsMenu() {
     int choice;
     cout << "Your current location: " << currentLocation << '\n';
     cout << "Where are you traveling this time?\n";
-    cout << "1. Forest!\n";
-    cout << "2. Mine!\n";
-    cout << "3. Cave!\n";
-    cout << "4. Shop!\n";
-
+    cout << "1. Forest\n";
+    cout << "2. Mine\n";
+    cout << "3. Cave\n";
+    cout << "4. Shop\n";
     cout << "Your choice: ";
     cin >> choice;
     switch (choice) {
@@ -75,8 +83,7 @@ void Game::locationsMenu() {
     case 2: currentLocation = MINE; break;
     case 3: currentLocation = CAVE; break;
     case 4: currentLocation = SHOP; break;
-    default: break;
+    default: cout << "Error!\n"; break;
     }
-    
 
 }

@@ -1,14 +1,19 @@
 #pragma once
 #include <iostream>
-#include <string>
 #include <windows.h>
+#include <iomanip>
+#include <conio.h>
+#include <string>
+#include <stdexcept>
 #include <limits>
 
 using std::cin;
 using std::cout;
+using std::setw;
+using std::left;
+using std::rand;
 using std::string;
 using std::exception;
-using std::rand;
 
 class Unit {
 protected:

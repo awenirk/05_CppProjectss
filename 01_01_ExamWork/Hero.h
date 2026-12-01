@@ -34,11 +34,13 @@ private:
 public:
     Hero() {}
     Hero(int c);
-    Hero(string n, int hp, int maxhp, int stamina, int maxstamina, int c,
+    Hero(string name, int hp, int maxhp,
+        int stamina, int maxstamina, int c,
         int l1, double e1, double etnl1,
         int l2, double e2, double etnl2);
 
     void Show()const override;
+    void ShowHero()const;
     void attack()override;
 
     bool addXpToHero(int xp);

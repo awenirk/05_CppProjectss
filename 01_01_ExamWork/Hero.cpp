@@ -3,20 +3,25 @@
 #pragma region Constructors
 Hero::Hero(int c) : Unit(), coins(c) {}
 
-Hero::Hero(string n, int hp, int maxhp, int stamina, int maxstamina, int c, int l1, double e1, double etnl1, int l2, double e2, double etnl2)
-    : Unit(n, hp, maxhp, stamina, maxstamina), coins(c),
+Hero::Hero(string name, int hp, int maxhp, int stamina, int maxstamina, int c, int l1, double e1, double etnl1, int l2, double e2, double etnl2)
+    : Unit(name, hp, maxhp, stamina, maxstamina), coins(c),
     furnaceLevel(l1, e1, etnl1),
-    heroLevel(2, 2, etnl2) {
+    heroLevel(l2, e2, etnl2) {
 }
 #pragma endregion
 
 void Hero::Show() const {
+    Unit::Show();
     cout << "Coins        : " << coins << '\n';
-    ShowResources();
+}
+void Hero::ShowHero()const {
+    Show();
+    cout << "-=-=-=-=- Inventory: -=-=-=-=-\n";
     inventory.ShowInventory();
-    cout << "-=-=-=-=- Hero level: =--=-=-=-\n";
+    ShowResources();
+    cout << "-=-=-=-=- Hero level: -=-=-=-=-\n";
     heroLevel.ShowLevel();
-    cout << "-=-=-=- Furnace level: -=-=-=-\n";
+    cout << "-=-=-=-=- Furnace level: -=-=-=-=-\n";
     furnaceLevel.ShowLevel();
 }
 void Hero::attack() {
