@@ -1,12 +1,8 @@
-#include <iostream>
-using namespace std;
-
 #include "Hero.h"
 #include "Enemy.h"
 #include "Monster.h"
 #include "Shop.h"
 #include "Game.h"
-
 
 int main()
 {

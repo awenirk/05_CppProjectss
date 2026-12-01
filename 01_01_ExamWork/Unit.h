@@ -1,7 +1,11 @@
 #pragma once
 #include <iostream>
 #include <string>
-using namespace std;
+
+using std::cin;
+using std::cout;
+using std::string;
+using std::exception;
 
 class Unit {
 protected:

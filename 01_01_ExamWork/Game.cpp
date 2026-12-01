@@ -5,15 +5,19 @@ Game::Game()
     currentLocation(FOREST) {}
 
 void Game::start() {
+    bool isRuning = true;
+
     cout << "Game started!\n";
     cout << "Current location: forest\n";
 
     showHero();
-    while (false) {
-        cout << "NoneError!\n";
+    while (isRuning) {
+        mainMenu();
+
+        isRuning = false;
     }
 }
-void mainMenu() {
+void Game::mainMenu() {
     int choice;
     cout << "Welcome to My game, about player leveling up!\n";
     cout << "Lets pick what we do next:\n";
@@ -22,7 +26,14 @@ void mainMenu() {
     cout << "3. Inventory\n";
     cout << "4. Locations\n";
     cout << "5. Exit game\n";
-    cin >> choice;
+    try {
+        cin >> choice;
+    }
+    catch (const std::exception& e)
+    {
+        cout << "Error! " << e.what() << '\n';
+    }
+    
     switch (choice) {
     case 1: break;
     case 2: break;
@@ -41,7 +52,7 @@ void Game::showHero() const {
 void Game::showCharacter() const {
     hero.Show();
 }
-void locationsMenu() {
+void Game::locationsMenu() {
     int choice;
     cout << "Where are you traveling this time?\n";
     
@@ -57,5 +68,3 @@ void locationsMenu() {
 
 
 }
-
-

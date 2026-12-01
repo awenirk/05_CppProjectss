@@ -12,10 +12,10 @@ class Hero: public Unit {
     };
     struct Level {
         int level;
-        int experience;
+        double experience;
         double expToNextLevel;
         Level(): level(0), experience(0), expToNextLevel(0) {}
-        Level(int l, int e, double etnl): level(l), experience(e), expToNextLevel(etnl) {}
+        Level(int l, double e, double etnl): level(l), experience(e), expToNextLevel(etnl) {}
         void levelUp() {
             experience -= expToNextLevel;
             level++;
@@ -53,8 +53,12 @@ public:
 #pragma region Constructors
     Hero() {}
     Hero(int c): Unit(), coins(c) {}
-    Hero(string n, int hp, int maxhp, int stamina, int maxstamina, int c, int l1, int e1, double etnl1, int l2, int e2, double etnl2):
-        Unit(n,hp, maxhp, stamina, maxstamina), coins(c), furnaceLevel(l1,e1,etnl1), heroLevel(2,2,etnl2) {}
+    Hero(string n, int hp, int maxhp, int stamina, int maxstamina, int c,
+        int l1, double e1, double etnl1,
+        int l2, double e2, double etnl2)
+        : Unit(n,hp, maxhp, stamina, maxstamina), coins(c),
+        furnaceLevel(l1,e1,etnl1),
+        heroLevel(2,2,etnl2) {}
 #pragma endregion
 
     void attack()override {
