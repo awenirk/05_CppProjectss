@@ -41,8 +41,8 @@ bool Game::mainMenu() {
     case 1: break;
     case 2: showOnlyHero(); break;
     case 3: showCharacter(); break;
-    case 4: hero.AddResources(COAL, 10); break;
-    case 5: break;
+    case 4: showInventory(); break;
+    case 5: hero.AddResources(COAL, 10); break;
     case 6: locationsMenu(); break;
     default: cout << "Error!\n"; break;
     }
@@ -55,15 +55,16 @@ bool Game::mainMenu() {
 void Game::showOnlyHero() const {
     cout << "-=-=-=-=- Hero: -=-=-=-=-\n";
     hero.Show();
-    cout << "-=-=-=-=-=-=-=-=-=-=-\n";
+    cout << "-=-=-=-=-=-=-=-=-=-=-=-=-\n";
 }
 void Game::showCharacter() const {
-    cout << "-=-=-=- Full info: -=-=-=-\n";
+    cout << "-=-=-=-=- Full info: -=-=-=-=-\n";
     hero.ShowHero();
-    cout << "-=-=-=-=-=-=-=-=-=-=-\n";
+    cout << "-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n";
 }
 void Game::showInventory() const {
     cout << "-=-=-=- Inventory: -=-=-=-\n";
+    hero.ShowInv();
     hero.ShowResources();
     cout << "-=-=-=-=-=-=-=-=-=-=-\n";
 }

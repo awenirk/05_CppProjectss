@@ -17,12 +17,15 @@ void Hero::Show() const {
 void Hero::ShowHero()const {
     Show();
     cout << "-=-=-=-=- Inventory: -=-=-=-=-\n";
-    inventory.ShowInventory();
+    inventory.Show();
     ShowResources();
     cout << "-=-=-=-=- Hero level: -=-=-=-=-\n";
     heroLevel.ShowLevel();
     cout << "-=-=-=-=- Furnace level: -=-=-=-=-\n";
     furnaceLevel.ShowLevel();
+}
+void Hero::ShowInv()const {
+    inventory.Show();
 }
 void Hero::attack() {
     if (inventory.Sword == TOOL_NONE) {

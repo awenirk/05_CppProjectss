@@ -11,7 +11,7 @@ private:
         ToolsLevel Axe;
         Inventory(): Sword(TOOL_NONE), Pickaxe(TOOL_NONE), Axe(TOOL_NONE) {}
         Inventory(ToolsLevel s, ToolsLevel p, ToolsLevel a): Sword(s), Pickaxe(p), Axe(a) {}
-        void ShowInventory()const {
+        void Show()const {
             cout << "Sword        : " << Sword << '\n';
             cout << "Pickaxe      : " << Pickaxe << '\n';
             cout << "Axe          : " << Axe << '\n';
@@ -41,6 +41,7 @@ public:
 
     void Show()const override;
     void ShowHero()const;
+    void ShowInv()const;
     void attack()override;
 
     bool addXpToHero(int xp);
