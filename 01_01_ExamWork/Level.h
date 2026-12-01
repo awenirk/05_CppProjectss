@@ -1,0 +1,18 @@
+#pragma once
+#include <iostream>
+using std::cout;
+
+class Level {
+    int level;
+    double experience;
+    double expToNextLevel;
+
+public:
+    Level() : level(0), experience(0), expToNextLevel(0) {}
+    Level(int l, double e, double etnl) : level(l), experience(e), expToNextLevel(etnl) {}
+
+    void ShowLevel()const;
+    void levelUp();
+    bool addExperience(int xp);
+
+};

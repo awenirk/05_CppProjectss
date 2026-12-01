@@ -6,6 +6,7 @@ using std::cin;
 using std::cout;
 using std::string;
 using std::exception;
+using std::rand;
 
 class Unit {
 protected:

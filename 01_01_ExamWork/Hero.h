@@ -1,38 +1,20 @@
 #pragma once
 #include "Unit.h"
 #include "Resource.h"
+#include "Level.h"
 
 class Hero: public Unit {
+private:
     struct Inventory {
         ToolsLevel Sword;
         ToolsLevel Pickaxe;
         ToolsLevel Axe;
         Inventory(): Sword(TOOL_NONE), Pickaxe(TOOL_NONE), Axe(TOOL_NONE) {}
-        Inventory(ToolsLevel s, ToolsLevel p, ToolsLevel a): Sword(s), Pickaxe(p), Axe(a) { }
-    };
-    struct Level {
-        int level;
-        double experience;
-        double expToNextLevel;
-        Level(): level(0), experience(0), expToNextLevel(0) {}
-        Level(int l, double e, double etnl): level(l), experience(e), expToNextLevel(etnl) {}
-        void levelUp() {
-            experience -= expToNextLevel;
-            level++;
-            expToNextLevel *= 1.10;
-        }
-        bool addExperience(int xp) {
-            bool isUp = false;
-            if (xp <= 0) {
-                cout << "Error!\n";
-                return isUp;
-            }
-            experience += xp;
-            while (experience >= expToNextLevel) {
-                isUp = true;
-                levelUp();
-            }
-            return isUp;
+        Inventory(ToolsLevel s, ToolsLevel p, ToolsLevel a): Sword(s), Pickaxe(p), Axe(a) {}
+        void ShowInventory()const {
+            cout << "Sword   : " << Sword << '\n';
+            cout << "Pickaxe : " << Pickaxe << '\n';
+            cout << "Axe     : " << Axe << '\n';
         }
     };
 
@@ -61,12 +43,20 @@ public:
         heroLevel(2,2,etnl2) {}
 #pragma endregion
 
+    void Show()const override {
+        cout << "Coins: " << coins << '\n';
+        ShowResources();
+        inventory.ShowInventory();
+
+    }
+
     void attack()override {
         if (inventory.Sword == TOOL_NONE) {
             cout << "Attack without weapon\n";
         }
     }
 
+#pragma region Xp metods
     bool addXpToHero(int xp) {
         if (heroLevel.addExperience(xp)) {
             heroLevelUp();
@@ -77,7 +67,9 @@ public:
     bool addXpToFurnace(int xp) {
         return furnaceLevel.addExperience(xp);
     }
+#pragma endregion
 
+#pragma region Coin metods
     void addCoins(int coins) {
         this->coins += coins;
     }
@@ -89,7 +81,13 @@ public:
         else return false;
     }
     int getCoins() { return coins; }
+#pragma endregion
 
-
+#pragma region Resource metods
+    void ShowResources() const { resources.ShowResources(); }
+    int GetResource(ResourcesType res) const { return resources.getResource(res); }
+    void AddResources(ResourcesType res, int count) { resources.addResource(res, count); }
+    bool UseResources(ResourcesType res, int count) { return resources.useResource(res, count); }
+#pragma endregion
 
 };
