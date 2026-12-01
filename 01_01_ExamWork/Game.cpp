@@ -2,12 +2,11 @@
 
 Game::Game()
     : hero("Hero", 100, 100, 50, 50, 0, 1, 0, 100, 1, 0, 100),
-    currentLocation(Location::FOREST) {
-}
+    currentLocation(FOREST) {}
 
 void Game::start() {
-    std::cout << "Game started!\n";
-    std::cout << "Current location: forest\n";
+    cout << "Game started!\n";
+    cout << "Current location: forest\n";
     showHero();
 }
 

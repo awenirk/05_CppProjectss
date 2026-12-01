@@ -4,9 +4,9 @@ enum ToolsLevel { TOOL_NONE, WOODEN, STONE, COPPER, IRON, GOLD, DIAMOND };
 enum ResourcesType {
     WOOD, PLANKS,
     COBBLESTONR, COAL,
-    COPPERE_ORE, COPPERE,
-    IRON_ORE, IRON,
-    GOLD_ORE, GOLD,
+    COPPERE_ORE, COPPER_INGOT,
+    IRON_ORE, IRON_INGOT,
+    GOLD_ORE, GOLD_INGOT,
     DIAMONDS, RES_NONE };
 
 class Resources {
@@ -16,61 +16,61 @@ protected:
     int cobblestone = 0;
     int coal = 0;
     int copper_ore = 0;
-    int copper = 0;
+    int copper_ingot = 0;
     int iron_ore = 0;
-    int iron = 0;
+    int iron_ingot = 0;
     int gold_ore = 0;
-    int gold = 0;
+    int gold_ingot = 0;
     int diamonds = 0;
 
 public:
     int getResource(ResourcesType res) {
         switch (res) {
-        case WOOD:        return wood;        break;
-        case PLANKS:      return planks;      break;
-        case COBBLESTONR: return cobblestone; break;
-        case COAL:        return coal;        break;
-        case COPPERE_ORE: return copper_ore;  break;
-        case COPPERE:     return copper;      break;
-        case IRON_ORE:    return iron_ore;    break;
-        case IRON:        return iron;        break;
-        case GOLD_ORE:    return gold_ore;    break;
-        case GOLD:        return gold;        break;
-        case DIAMONDS:    return diamonds;    break;
+        case WOOD:         return wood;        break;
+        case PLANKS:       return planks;      break;
+        case COBBLESTONR:  return cobblestone; break;
+        case COAL:         return coal;        break;
+        case COPPERE_ORE:  return copper_ore;  break;
+        case COPPER_INGOT: return copper_ingot;      break;
+        case IRON_ORE:     return iron_ore;    break;
+        case IRON_INGOT:   return iron_ingot;        break;
+        case GOLD_ORE:     return gold_ore;    break;
+        case GOLD_INGOT:   return gold_ingot;        break;
+        case DIAMONDS:     return diamonds;    break;
         default: break;
         }
     }
 
     int useResource(ResourcesType res, int count) {
         switch (res) {
-        case WOOD:        if ( this-> wood        >= count ) this-> wood        -= count; break;
-        case PLANKS:      if ( this-> planks      >= count ) this-> planks      -= count; break;
-        case COBBLESTONR: if ( this-> cobblestone >= count ) this-> cobblestone -= count; break;
-        case COAL:        if ( this-> coal        >= count ) this-> coal        -= count; break;
-        case COPPERE_ORE: if ( this-> copper_ore  >= count ) this-> copper_ore  -= count; break;
-        case COPPERE:     if ( this-> copper      >= count ) this-> copper      -= count; break;
-        case IRON_ORE:    if ( this-> iron_ore    >= count ) this-> iron_ore    -= count; break;
-        case IRON:        if ( this-> iron        >= count ) this-> iron        -= count; break;
-        case GOLD_ORE:    if ( this-> gold_ore    >= count ) this-> gold_ore    -= count; break;
-        case GOLD:        if ( this-> gold        >= count ) this-> gold        -= count; break;
-        case DIAMONDS:    if ( this-> diamonds    >= count ) this-> diamonds    -= count; break;
+        case WOOD:         if ( this-> wood        >= count ) this-> wood        -= count; break;
+        case PLANKS:       if ( this-> planks      >= count ) this-> planks      -= count; break;
+        case COBBLESTONR:  if ( this-> cobblestone >= count ) this-> cobblestone -= count; break;
+        case COAL:         if ( this-> coal        >= count ) this-> coal        -= count; break;
+        case COPPERE_ORE:  if ( this-> copper_ore  >= count ) this-> copper_ore  -= count; break;
+        case COPPER_INGOT: if ( this-> copper_ingot      >= count ) this-> copper_ingot      -= count; break;
+        case IRON_ORE:     if ( this-> iron_ore    >= count ) this-> iron_ore    -= count; break;
+        case IRON_INGOT:   if ( this-> iron_ingot        >= count ) this-> iron_ingot        -= count; break;
+        case GOLD_ORE:     if ( this-> gold_ore    >= count ) this-> gold_ore    -= count; break;
+        case GOLD_INGOT:   if ( this-> gold_ingot        >= count ) this-> gold_ingot        -= count; break;
+        case DIAMONDS:     if ( this-> diamonds    >= count ) this-> diamonds    -= count; break;
         default: break;
         }
     }
 
     int addResource(ResourcesType res, int count) {
         switch (res) {
-        case WOOD:        this-> wood        += count; break;
-        case PLANKS:      this-> planks      += count; break;
-        case COBBLESTONR: this-> cobblestone += count; break;
-        case COAL:        this-> coal        += count; break;
-        case COPPERE_ORE: this-> copper_ore  += count; break;
-        case COPPERE:     this-> copper      += count; break;
-        case IRON_ORE:    this-> iron_ore    += count; break;
-        case IRON:        this-> iron        += count; break;
-        case GOLD_ORE:    this-> gold_ore    += count; break;
-        case GOLD:        this-> gold        += count; break;
-        case DIAMONDS:    this-> diamonds    += count; break;
+        case WOOD:         this-> wood        += count; break;
+        case PLANKS:       this-> planks      += count; break;
+        case COBBLESTONR:  this-> cobblestone += count; break;
+        case COAL:         this-> coal        += count; break;
+        case COPPERE_ORE:  this-> copper_ore  += count; break;
+        case COPPER_INGOT: this-> copper_ingot      += count; break;
+        case IRON_ORE:     this-> iron_ore    += count; break;
+        case IRON_INGOT:   this-> iron_ingot        += count; break;
+        case GOLD_ORE:     this-> gold_ore    += count; break;
+        case GOLD_INGOT:   this-> gold_ingot        += count; break;
+        case DIAMONDS:     this-> diamonds    += count; break;
         default: break;
         }
     }

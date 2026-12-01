@@ -5,18 +5,14 @@
 #include "Shop.h"
 
 class Game {
-    enum class Location {
-        FOREST,
-        MINE,
-        CAVE,
-        SHOP
-    };
+    enum Location { FOREST, MINE, CAVE, SHOP };
 
     Hero hero;
     Location currentLocation;
 
 public:
     Game();
+
     void start();
     void showHero() const;
 };
