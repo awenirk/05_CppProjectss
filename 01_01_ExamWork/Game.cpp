@@ -1,22 +1,22 @@
 #include "Game.h"
 
+void Clear() { system("cls"); }
+
 Game::Game()
     : hero("Hero", 100, 100, 50, 50, 0, 1, 0, 100, 1, 0, 100),
     currentLocation(FOREST) {}
 
 void Game::start() {
     bool isRuning = true;
-
     cout << "Game started!\n";
-
+    Sleep(1200);
     while (isRuning) {
         isRuning = mainMenu();
-
     }
 }
 
 bool Game::mainMenu() {
-    int choice;
+    int choice = 0;
     cout << "-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n";
     cout << "Welcome to my game, about solo leveling!\n";
     cout << "-=-=- Lets pick what we do next: -=-=-\n";
@@ -26,15 +26,15 @@ bool Game::mainMenu() {
     cout << "4. Inventory\n";
     cout << "5. Locations\n";
     cout << "0. Exit game\n";
+    cout << "Enter your choice: ";
     try {
-        cout << "Enter your choice: ";
-        cin >> choice;
+        if (!(cin >> choice;))
+            throw exception("Invalid input!");
     }
-    catch (const std::exception& e)
-    {
+    catch (const exception& e) {
         cout << "Error! " << e.what() << '\n';
     }
-    
+    cout << '\n';
     switch (choice) {
     case 0: cout << "Bye bye!\n"; return false;
     case 1: break;
@@ -42,10 +42,11 @@ bool Game::mainMenu() {
     case 3: break;
     case 4: hero.AddResources(COAL, 10); break;
     case 5: locationsMenu(); break;
-    default: break;
+    default: cout << "Error!\n"; break;
     }
-
-    
+    cout << "Press enter to continue..."; cin;
+    Clear();
+    return true;
 }
 
 void Game::showHero() const {
@@ -53,11 +54,11 @@ void Game::showHero() const {
     hero.Show();
     cout << "-=-=-=-=-=-=-=-=-=-=-\n";
 }
-
+/*
 void Game::showCharacter() const {
     hero.Show();
 }
-
+*/
 void Game::locationsMenu() {
     int choice;
     cout << "Your current location: " << currentLocation << '\n';

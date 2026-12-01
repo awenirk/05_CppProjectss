@@ -1,9 +1,9 @@
 #include "Level.h"
 
 void Level::ShowLevel() const {
-    cout << "Level: " << level << '\n';
-    cout << "Experience: " << experience << '\n';
-    cout << "Experience to next level: " << expToNextLevel << '\n';
+    cout << "Level             : " << level << '\n';
+    cout << "Experience        : " << experience << '\n';
+    cout << "Exp to next level : " << expToNextLevel << '\n';
 }
 
 void Level::levelUp() {

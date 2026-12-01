@@ -1,5 +1,4 @@
 #pragma once
-
 #include "Hero.h"
 #include "Enemy.h"
 #include "Shop.h"
