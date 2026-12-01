@@ -18,7 +18,7 @@ public:
     int dropCoins() { return moneyReward; }
     bool rollDrop() {
         if (1 + rand() % 100 > resourceDropChance) {
-            cout << "Resourcce droped!" << '\n';
+            cout << "Resourcce droped!\n";
             return true;
         }
     }

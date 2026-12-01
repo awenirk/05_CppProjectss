@@ -14,5 +14,8 @@ public:
     Game();
 
     void start();
+    void mainMenu();
     void showHero() const;
+    void showCharacter() const;
+    void locationsMenu();
 };

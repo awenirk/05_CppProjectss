@@ -24,7 +24,7 @@ class Hero: public Unit {
         bool addExperience(int xp) {
             bool isUp = false;
             if (xp <= 0) {
-                cout << "Error!" << '\n';
+                cout << "Error!\n";
                 return isUp;
             }
             experience += xp;
@@ -59,7 +59,7 @@ public:
 
     void attack()override {
         if (inventory.Sword == TOOL_NONE) {
-            cout << "Attack without weapon" << '\n';
+            cout << "Attack without weapon\n";
         }
     }
 

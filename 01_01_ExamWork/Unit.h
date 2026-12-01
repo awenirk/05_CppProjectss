@@ -26,8 +26,8 @@ public:
         cout << "Stamina: " << stamina << '\n';
         cout << "Max stamina: " << maxStamina << '\n';
         cout << "Is alive: ";
-        if (isAlive) cout << "True" << '\n';
-        else cout << "False" << '\n';
+        if (isAlive) cout << "True\n";
+        else cout << "False\n";
     }
     virtual void attack() = 0;
     void takeDamage(int dmg) {
