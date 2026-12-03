@@ -2,6 +2,7 @@
 #include "Hero.h"
 #include "Enemy.h"
 #include "Shop.h"
+#include "Crafting.h"
 
 class Game {
 private:
@@ -15,7 +16,7 @@ public:
 
     void start();
     
-    bool startMenu() const;
+    bool startMenu();
     bool mainMenu();
     
     void ChoiceFile();

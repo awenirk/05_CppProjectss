@@ -15,41 +15,40 @@ void Game::start() {
     while (isRuning) {
         isRuning = mainMenu();
     }
-    cout << "Total bye bye!\n";
+    cout << "| Thanks for playing!\n";
 }
 
 #pragma region Menus
-bool Game::startMenu()const {
-    int choice = 20;
+bool Game::startMenu() {
+    int choice;
     cout << "| -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n";
     cout << "| Welcome to my game, about solo leveling!\n";
     cout << "| -=-=-=- So, can we start? (<^*^>) -=-=-=-\n";
     cout << "| 1. Start!\n";
-    cout << "| 2. Load save from file\n";
+    cout << "| 2. Load save from file ()\n";
     cout << "| 3. Write save to file\n";
     cout << "| 4. No, close game\n";
     cout << "| Enter your choice: ";
-    while (choice > 0 or choice < 5) {
+    do {
         try {
-            if (!(cin >> choice))
+            if (!(cin >> choice)) {
                 throw std::invalid_argument("Invalid input!");
-            
-            cin.clear();
-            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
-            
+                cin.clear();
+                cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            }
         }
         catch (const exception& e) {
             cout << "| Error! " << e.what() << '\n';
         }
-    }
+    } while (choice < 1 or choice > 4);
     
     Clear();
     switch (choice) {
     case 1: cout << "| Okay <3\n"; return true;
-    case 2: 
+    case 2: ChoiceFile(); LoadFromFile();
         cout << "| Successfully loaded from file\n";
         break;
-    case 3: 
+    case 3: ChoiceFile(); SaveToFile();
         cout << "| Successfully saved to file\n";
         break;
     case 4: cout << "| Bye bye!\n"; return false;
@@ -60,6 +59,7 @@ bool Game::startMenu()const {
     Clear();
     return true;
 }
+// Just a comment for better readability
 bool Game::mainMenu() {
     int choice = 0;
     cout << "| -=-=-=-=- Pick options: -=-=-=-=-\n";
@@ -70,19 +70,22 @@ bool Game::mainMenu() {
     cout << "| 5. Crafts\n";
     cout << "| 0. Back to main menu\n";
     cout << "| Enter your choice: ";
-    while (choice < 0 and choice > 6) {
+    do {
         try {
-            if (!(cin >> choice))
-                throw exception("Invalid input!");
+            if (!(cin >> choice)) {
+                throw std::invalid_argument("Invalid input!");
+                cin.clear();
+                cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            }
         }
         catch (const exception& e) {
             cout << "Error! " << e.what() << '\n';
         }
-    }
+    } while (choice < 0 and choice > 5);
 
     Clear();
     switch (choice) {
-    case 0: return false;
+    case 0: return false; // back to start menu
     case 1: locationsMenu(); break;
     case 2: showCharacter(); break;
     case 3: showInventory(); break;
@@ -94,6 +97,18 @@ bool Game::mainMenu() {
     _getch();
     Clear();
     return true;
+}
+#pragma endregion
+
+#pragma region file methods
+void Game::ChoiceFile() {
+    cout << "| Choice file function in development.\n";
+}
+void Game::SaveToFile() const {
+    cout << "| Save to file function in development.\n";
+}
+void Game::LoadFromFile() {
+    cout << "| Load from file function in development.\n";
 }
 #pragma endregion
 
@@ -128,14 +143,32 @@ void Game::locationsMenu() {
     cout << "| 2. Mine\n";
     cout << "| 3. Cave\n";
     cout << "| 4. Shop\n";
+    cout << "| 5. Back to menu\n";
     cout << "| Your choice: ";
-    cin >> choice;
+    do {
+        try {
+            if (!(cin >> choice)) {
+                throw std::invalid_argument("Invalid input!");
+                cin.clear();
+                cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            }
+        }
+        catch (const exception& e) {
+            cout << "| Error! " << e.what() << '\n';
+        }
+    } while (choice < 1 or choice > 5);
+
+    Clear();
     switch (choice) {
-    case 1: currentLocation = FOREST; break;
-    case 2: currentLocation = MINE; break;
-    case 3: currentLocation = CAVE; break;
-    case 4: currentLocation = SHOP; break;
+    case 1: ; cout << "| Current location is: " << (currentLocation = FOREST) << '\n'; break;
+    case 2: ; cout << "| Current location is: " << (currentLocation = MINE) << '\n'; break;
+    case 3: ; cout << "| Current location is: " << (currentLocation = CAVE) << '\n'; break;
+    case 4: ; cout << "| Current location is: " << (currentLocation = SHOP) << '\n'; break;
+    case 5: ; cout << "| Current location is: " << currentLocation << '\n'; break;
     default: cout << "| Error!\n"; break;
     }
 
+    cout << "| Press enter to continue...";
+    _getch();
+    Clear();
 }
