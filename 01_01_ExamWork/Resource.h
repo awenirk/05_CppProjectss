@@ -14,6 +14,10 @@ enum ResourcesType {
     IRON_ORE, IRON_INGOT,
     GOLD_ORE, GOLD_INGOT,
     DIAMONDS, RES_NONE };
+enum ItemsType {
+    POTION_1, POTION_2, POTION_3,
+    ITEMS_NONE
+};
 
 class Resources {
 protected:

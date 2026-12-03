@@ -3,14 +3,24 @@
 #include "Resource.h"
 
 class Inventory {
-    ToolsLevel Sword;
-    ToolsLevel Pickaxe;
-    ToolsLevel Axe;
+    ToolsLevel EquipedSword;
+    ToolsLevel EquipedPickaxe;
+    ToolsLevel EquipedAxe;
+    ToolsLevel EquipedArmor;
+
+    vector<ToolsLevel> Swords;
+    vector<ToolsLevel> Pickaxes;
+    vector<ToolsLevel> Axes;
+    vector<ToolsLevel> Armors;
+
+    vector<ItemsType> Items;
+
 public:
     Inventory();
-    Inventory(ToolsLevel s, ToolsLevel p, ToolsLevel a);
-    string ShowTool(ToolsLevel t)const;
+    Inventory(ToolsLevel sword, ToolsLevel pickaxe, ToolsLevel axe, ToolsLevel armor);
+
     void Show()const;
+    string ShowTool(ToolsLevel t)const;
     void SetTool(int t, ToolsLevel tl);
     ToolsLevel getTool(int t) const;
 };

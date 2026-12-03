@@ -46,10 +46,11 @@ void Crafting::craft() {
             cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
             craftChoice = -1;
             cout << "| ";
-            RoundCout(". . .", 500, 0, true);
+            RoundCout(". . .", 500, 0);
         }
     } while (craftChoice != 0 and (craftChoice < 1 or craftChoice > 19));
 
+    #pragma region Switch
     switch (craftChoice) {
     case 0: Clear(); return;
     case 1:
@@ -71,7 +72,7 @@ void Crafting::craft() {
         if (HasResource(PLANKS, 2) and HasResource(COBBLESTONR, 5)) {
             hero.UseResources(PLANKS, 2);
             hero.UseResources(COBBLESTONR, 5);
-            hero.setTool(2, WOODEN);
+            hero.setTool(2, STONE);
             hero.addXpToHero(20);
             cout << "| Crafted 1 Stone pickaxe!\n"; }
         else { cout << "| Not enough resources!\n"; } break;
@@ -81,7 +82,7 @@ void Crafting::craft() {
             hero.UseResources(COPPER_INGOT, 5);
             hero.setTool(2, COPPER);
             hero.addXpToHero(25);
-            cout << "| Crafted 1 Stone pickaxe!\n"; }
+            cout << "| Crafted 1 Copper pickaxe!\n"; }
         else { cout << "| Not enough resources!\n"; } break;
     case 5:
         if (HasResource(PLANKS, 3) and HasResource(IRON_INGOT, 7)) {
@@ -217,6 +218,7 @@ void Crafting::craft() {
         else { cout << "| Not enough resources!\n"; } break;
     default: break;
     }
+    #pragma endregion
 
     cout << "| Press enter to continue...";
     _getch();

@@ -6,6 +6,7 @@
 #include <string>
 #include <stdexcept>
 #include <limits>
+#include <vector>
 
 using std::cout;
 using std::cin;
@@ -14,6 +15,7 @@ using std::left;
 using std::rand;
 using std::string;
 using std::exception;
+using std::vector;
 
 void Clear();
 void RoundCout(const string& text, int s = 50, int t = 150, bool c = false);
