@@ -11,10 +11,22 @@ private:
         ToolsLevel Axe;
         Inventory(): Sword(TOOL_NONE), Pickaxe(TOOL_NONE), Axe(TOOL_NONE) {}
         Inventory(ToolsLevel s, ToolsLevel p, ToolsLevel a): Sword(s), Pickaxe(p), Axe(a) {}
+        string ShowTool(ToolsLevel t)const {
+            switch (t) {
+            case TOOL_NONE: return "empty";
+            case WOODEN: return "wooden";
+            case STONE: return "stone";
+            case COPPER: return "copper";
+            case IRON: return "iron";
+            case GOLD: return "gold";
+            case DIAMOND: return "diamond";
+            default: return "unknown";
+            }
+        }
         void Show()const {
-            cout << "Sword        : " << Sword << '\n';
-            cout << "Pickaxe      : " << Pickaxe << '\n';
-            cout << "Axe          : " << Axe << '\n';
+            cout << "Sword        : " << ShowTool(Sword) << '\n';
+            cout << "Pickaxe      : " << ShowTool(Pickaxe) << '\n';
+            cout << "Axe          : " << ShowTool(Axe) << '\n';
         }
     };
 

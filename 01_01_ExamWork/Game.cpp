@@ -14,16 +14,24 @@ void Game::start() {
     RoundCout("|      So, can we start?    (<^*^>)\n", 15);
     RoundCout("|       (0 - ends game everywhere)\n", 15);
 
+    hero.addCoins(200);
+    hero.AddResources(WOOD, 25);
+    hero.AddResources(COBBLESTONR, 40);
+    hero.AddResources(COAL, 35);
+    hero.AddResources(COPPERE_ORE, 30);
+    hero.AddResources(IRON_ORE, 30);
+    hero.AddResources(GOLD_ORE, 30);
+    hero.AddResources(DIAMONDS, 15);
+
     while (isRuning) {
-        if (startMenu()) {
-            while (mainMenu()) {
-                // Main menu loop
+        if (!(startMenu())) break;
+
+        bool backToStart = false;
+            while (!backToStart) {
+                if (!mainMenu()) {
+                    backToStart = true;
+                }
             }
-            isRuning = false;
-        }
-        else {
-            isRuning = false;
-        }
     }
 
     RoundCout("| Bye bye!\n", 50, 0);
@@ -72,7 +80,7 @@ bool Game::startMenu() {
     }
 }
 // Just a comment for better readability
-bool Game::mainMenu() {
+int Game::mainMenu() {
     int choice = 0;
     do {
         cout << "| -=-=-=-=- Pick options: -=-=-=-=-\n";

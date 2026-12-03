@@ -16,7 +16,7 @@ public:
     void start();
     
     bool startMenu();
-    bool mainMenu();
+    int mainMenu();
     
     void ChoiceFile();
     void SaveToFile() const;

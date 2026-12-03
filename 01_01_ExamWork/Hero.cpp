@@ -18,6 +18,7 @@ void Hero::ShowHero()const {
     Show();
     cout << "-=-=-=-=- Inventory: -=-=-=-=-\n";
     inventory.Show();
+    cout << "-=-=-=-=- Resources: -=-=-=-=-\n";
     ShowResources();
     cout << "-=-=-=-=- Hero level: -=-=-=-=-\n";
     heroLevel.ShowLevel();

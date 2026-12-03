@@ -2,8 +2,9 @@
 
 void Clear() { system("cls"); }
 void RoundCout(const string& text, int s, int t, bool c) {
-    for (int i = 0; i < text.size(); i++) {
-        cout << text[i];
+    // Tomato recommends (Visual assist) plugin for Visual Studio
+    for (char i : text) {
+        cout << i;
         Sleep(s);
     }
     Sleep(t);
