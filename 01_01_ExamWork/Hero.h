@@ -2,34 +2,10 @@
 #include "Unit.h"
 #include "Resource.h"
 #include "Level.h"
+#include "Inventory.h"
 
 class Hero: public Unit {
 private:
-    struct Inventory {
-        ToolsLevel Sword;
-        ToolsLevel Pickaxe;
-        ToolsLevel Axe;
-        Inventory(): Sword(TOOL_NONE), Pickaxe(TOOL_NONE), Axe(TOOL_NONE) {}
-        Inventory(ToolsLevel s, ToolsLevel p, ToolsLevel a): Sword(s), Pickaxe(p), Axe(a) {}
-        string ShowTool(ToolsLevel t)const {
-            switch (t) {
-            case TOOL_NONE: return "empty";
-            case WOODEN: return "wooden";
-            case STONE: return "stone";
-            case COPPER: return "copper";
-            case IRON: return "iron";
-            case GOLD: return "gold";
-            case DIAMOND: return "diamond";
-            default: return "unknown";
-            }
-        }
-        void Show()const {
-            cout << "Sword        : " << ShowTool(Sword) << '\n';
-            cout << "Pickaxe      : " << ShowTool(Pickaxe) << '\n';
-            cout << "Axe          : " << ShowTool(Axe) << '\n';
-        }
-    };
-
 	int coins = 0;
     Resources resources;
     Inventory inventory;
@@ -66,6 +42,8 @@ public:
 
     void ShowResources() const;
     int GetResource(ResourcesType res) const;
-    void AddResources(ResourcesType res, int count);
-    bool UseResources(ResourcesType res, int count);
+    void AddResources(ResourcesType res, int count = 1);
+    bool UseResources(ResourcesType res, int count = 1);
+
+    void setTool(int t, ToolsLevel tl);
 };

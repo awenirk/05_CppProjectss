@@ -3,8 +3,8 @@
 #pragma region Constructor
 Game::Game()
     : hero("Hero", 100, 100, 50, 50, 0, 1, 0, 100, 1, 0, 100),
-    currentLocation(FOREST) {
-}
+    crafting(hero),
+    currentLocation(FOREST) {}
 #pragma endregion
 
 void Game::start() {
@@ -82,7 +82,6 @@ int Game::startMenu() {
         cout << "| Press enter to continue...";
         _getch();
         Clear();
-        return 1;
     }
 }
 // Just a comment for better readability
@@ -91,7 +90,7 @@ int Game::mainMenu() {
     do {
         cout << "| -=-=-=-=- Pick options: -=-=-=-=-\n";
         cout << "| 1. Locations\n";
-        cout << "| 2. Hero info\n";
+        cout << "| 2. Full info\n";
         cout << "| 3. Inventory\n";
         cout << "| 4. Resources\n";
         cout << "| 5. Crafts\n";
@@ -120,7 +119,7 @@ int Game::mainMenu() {
     case 2: showCharacter(); break;
     case 3: showInventory(); break;
     case 4: showResources(); break;
-    case 5: return 1; // Crafts
+    case 5: crafting.craft(); return 1;
     case 6: return 2;
     default: cout << "| Error!\n"; return 1;
     }
@@ -197,10 +196,14 @@ int Game::locationsMenu() {
     Clear();
     switch (choice) { 
     case 0: cout << "| Thanks for playing!\n"; return 0;
-    case 1: cout << "| Current location is: " << ShowCurLoc(FOREST) << '\n'; break;
-    case 2: cout << "| Current location is: " << ShowCurLoc(MINE) << '\n'; break;
-    case 3: cout << "| Current location is: " << ShowCurLoc(CAVE) << '\n'; break;
-    case 4: cout << "| Current location is: " << ShowCurLoc(SHOP) << '\n'; break;
+    case 1: changeLoc(FOREST);
+        cout << "| Current location is: " << ShowCurLoc() << '\n'; break;
+    case 2: changeLoc(MINE);
+        cout << "| Current location is: " << ShowCurLoc() << '\n'; break;
+    case 3: changeLoc(CAVE);
+        cout << "| Current location is: " << ShowCurLoc() << '\n'; break;
+    case 4: changeLoc(SHOP);
+        cout << "| Current location is: " << ShowCurLoc() << '\n'; break;
     case 5: cout << "| Current location is: " << ShowCurLoc() << '\n'; break;
     default: cout << "| Error!\n"; break;
     }
@@ -211,9 +214,11 @@ int Game::locationsMenu() {
     return 1;
     
 }
-// Just a comment for better readability
-string Game::ShowCurLoc(Location loc) {
-    switch (currentLocation = loc) {
+void Game::changeLoc(Location l) {
+    currentLocation = l;
+}
+string Game::ShowCurLoc()const {
+    switch (currentLocation) {
     case Game::FOREST: return "Forest";
     case Game::MINE  : return "Mine";
     case Game::CAVE  : return "Cave";

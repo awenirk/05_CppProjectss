@@ -8,6 +8,7 @@ class Game {
 private:
     enum Location { FOREST, MINE, CAVE, SHOP };
     Hero hero;
+    Crafting crafting;
     Location currentLocation;
     string File;
 public:
@@ -28,6 +29,7 @@ public:
     void showResources() const;
     
     int locationsMenu();
-    string ShowCurLoc(Location loc = FOREST);
+    void changeLoc(Location l);
+    string ShowCurLoc()const;
 
 };

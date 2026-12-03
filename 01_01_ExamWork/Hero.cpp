@@ -30,31 +30,31 @@ void Hero::ShowInv()const {
 }
 int Hero::attack() {
     cout << "| Attack with";
-    if (inventory.Sword == TOOL_NONE) {
+    if (inventory.getTool(1) == TOOL_NONE) {
         cout << "out weapon\n";
         return 5;
     }
-    else if (inventory.Sword == WOODEN) {
+    else if (inventory.getTool(1) == WOODEN) {
         cout << " wooden sword!\n";
         return 8;
     }
-    else if (inventory.Sword == STONE) {
+    else if (inventory.getTool(1) == STONE) {
         cout << " stone sword!\n";
         return 10;
     }
-    else if (inventory.Sword == COPPER) {
+    else if (inventory.getTool(1) == COPPER) {
         cout << " copper sword!\n";
         return 12;
     }
-    else if (inventory.Sword == IRON) {
+    else if (inventory.getTool(1) == IRON) {
         cout << " iron sword!\n";
         return 5;
     }
-    else if (inventory.Sword == GOLD) {
+    else if (inventory.getTool(1) == GOLD) {
         cout << " gold sword!\n";
         return 17;
     }
-    else if (inventory.Sword == DIAMOND) {
+    else if (inventory.getTool(1) == DIAMOND) {
         cout << " diamond sword!\n";
         return 20;
     }
@@ -95,3 +95,7 @@ int Hero::GetResource(ResourcesType res) const { return resources.getResource(re
 void Hero::AddResources(ResourcesType res, int count) { resources.addResource(res, count); }
 bool Hero::UseResources(ResourcesType res, int count) { return resources.useResource(res, count); }
 #pragma endregion
+
+void Hero::setTool(int t, ToolsLevel tl) {
+    inventory.SetTool(t, tl);
+}
