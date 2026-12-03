@@ -48,18 +48,20 @@ bool Game::startMenu() {
             cout << "| Error! " << e.what() << '\n';
             cin.clear();
             cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            choice = -1;
             cout << "| ";
-            RoundCout(". . .", 1000, 0, true);
+            RoundCout("...", 500, 0, true);
         }
     } while (choice != 0 and (choice < 1 or choice > 4));
     
     
     Clear();
     switch (choice) {
-    case 0: case 4: cout << "| Bye bye!\n"; return false;
-    case 1: return true;
-    case 2: ChoiceFile(); LoadFromFile(); return false;
-    case 3: ChoiceFile(); SaveToFile(); return false;
+    case 0:
+    case 4: cout << "| Bye bye!\n"; return false;
+    case 1: break;
+    case 2: ChoiceFile(); LoadFromFile(); break;
+    case 3: ChoiceFile(); SaveToFile(); break;
     default:cout << "| Error!\n"; break;
     }
     cout << "| Press enter to continue...";
@@ -89,7 +91,7 @@ bool Game::mainMenu() {
             cout << "Error! " << e.what() << '\n';
             cin.clear();
             cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
-            choice = 0;
+            choice = -1;
             cout << "| ";
             RoundCout(". . .", 1000, 0, true);
         }
@@ -170,26 +172,28 @@ bool Game::locationsMenu() {
             cout << "| Error! " << e.what() << '\n';
             cin.clear();
             cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
-            choice = 0;
+            choice = -1;
             cout << "| ";
             RoundCout(". . .", 1000, 0, true);
         }
     } while (choice != 0 and (choice < 1 or choice > 5));
 
     Clear();
-    switch (choice) {
+    switch (choice) { 
     case 0: cout << "| Bye bye!\n"; return false;
-    case 1: ; cout << "| Current location is: " << ShowCurLoc(FOREST) << '\n'; return true;
-    case 2: ; cout << "| Current location is: " << ShowCurLoc(MINE) << '\n'; return true;
-    case 3:; cout << "| Current location is: " << ShowCurLoc(CAVE) << '\n'; return true;
-    case 4:; cout << "| Current location is: " << ShowCurLoc(SHOP) << '\n'; return true;
-    case 5: ; cout << "| Current location is: " << ShowCurLoc() << '\n'; return true;
-    default: cout << "| Error!\n"; return true;
+    case 1: ; cout << "| Current location is: " << ShowCurLoc(FOREST) << '\n'; break;
+    case 2:; cout << "| Current location is: " << ShowCurLoc(MINE) << '\n'; break;
+    case 3:; cout << "| Current location is: " << ShowCurLoc(CAVE) << '\n'; break;
+    case 4:; cout << "| Current location is: " << ShowCurLoc(SHOP) << '\n'; break;
+    case 5:; cout << "| Current location is: " << ShowCurLoc() << '\n'; break;
+    default: cout << "| Error!\n"; break;
     }
 
     cout << "| Press enter to continue...";
     _getch();
     Clear();
+    return true;
+    
 }
 string Game::ShowCurLoc(Location loc) {
     switch (currentLocation = loc) {
