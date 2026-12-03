@@ -15,7 +15,7 @@ public:
 
     void start();
     
-    bool startMenu();
+    int startMenu();
     int mainMenu();
     
     void ChoiceFile();
@@ -27,7 +27,7 @@ public:
     void showInventory() const;
     void showResources() const;
     
-    bool locationsMenu();
+    int locationsMenu();
     string ShowCurLoc(Location loc = FOREST);
 
 };

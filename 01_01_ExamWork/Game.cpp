@@ -27,18 +27,23 @@ void Game::start() {
         if (!(startMenu())) break;
 
         bool backToStart = false;
-            while (!backToStart) {
-                if (!mainMenu()) {
-                    backToStart = true;
-                }
+        while (!backToStart && isRuning) {
+            int result = mainMenu();
+
+            if (result == 0) {
+                isRuning = false;
             }
+            else if (result == 2) {
+                backToStart = true;
+            }
+        }
     }
 
     RoundCout("| Bye bye!\n", 50, 0);
 }
 
 #pragma region Menus
-bool Game::startMenu() {
+int Game::startMenu() {
     while (true) {
         int choice = 0;
         do {
@@ -68,8 +73,8 @@ bool Game::startMenu() {
         Clear();
         switch (choice) {
         case 0:
-        case 4: RoundCout("| Thanks for playing!\n"); return false;
-        case 1: return true;
+        case 4: RoundCout("| Thanks for playing!\n"); return 0;
+        case 1: return 1;
         case 2: ChoiceFile(); LoadFromFile(); break;
         case 3: ChoiceFile(); SaveToFile(); break;
         default:cout << "| Error!\n"; break;
@@ -77,6 +82,7 @@ bool Game::startMenu() {
         cout << "| Press enter to continue...";
         _getch();
         Clear();
+        return 1;
     }
 }
 // Just a comment for better readability
@@ -109,19 +115,19 @@ int Game::mainMenu() {
 
     Clear();
     switch (choice) {
-    case 0: cout << "| Thanks for playing!\n"; return false;
+    case 0: cout << "| Thanks for playing!\n"; return 0;
     case 1: return locationsMenu();
     case 2: showCharacter(); break;
     case 3: showInventory(); break;
     case 4: showResources(); break;
-    case 5: break; // Crafts
-    case 6: return false;
-    default: cout << "| Error!\n"; break;
+    case 5: return 1; // Crafts
+    case 6: return 2;
+    default: cout << "| Error!\n"; return 1;
     }
     cout << "| Press enter to continue...";
     _getch();
     Clear();
-    return true;
+    return 1;
 }
 #pragma endregion
 
@@ -161,7 +167,7 @@ void Game::showResources() const {
 #pragma endregion
 
 #pragma region Locations methods
-bool Game::locationsMenu() {
+int Game::locationsMenu() {
     int choice = 0;
     do {
         cout << "| Your current location: " << ShowCurLoc() << '\n';
@@ -190,7 +196,7 @@ bool Game::locationsMenu() {
 
     Clear();
     switch (choice) { 
-    case 0: cout << "| Thanks for playing!\n"; return false;
+    case 0: cout << "| Thanks for playing!\n"; return 0;
     case 1: cout << "| Current location is: " << ShowCurLoc(FOREST) << '\n'; break;
     case 2: cout << "| Current location is: " << ShowCurLoc(MINE) << '\n'; break;
     case 3: cout << "| Current location is: " << ShowCurLoc(CAVE) << '\n'; break;
@@ -202,7 +208,7 @@ bool Game::locationsMenu() {
     cout << "| Press enter to continue...";
     _getch();
     Clear();
-    return true;
+    return 1;
     
 }
 // Just a comment for better readability
