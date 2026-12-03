@@ -181,11 +181,11 @@ bool Game::locationsMenu() {
     Clear();
     switch (choice) { 
     case 0: cout << "| Bye bye!\n"; return false;
-    case 1: ; cout << "| Current location is: " << ShowCurLoc(FOREST) << '\n'; break;
-    case 2:; cout << "| Current location is: " << ShowCurLoc(MINE) << '\n'; break;
-    case 3:; cout << "| Current location is: " << ShowCurLoc(CAVE) << '\n'; break;
-    case 4:; cout << "| Current location is: " << ShowCurLoc(SHOP) << '\n'; break;
-    case 5:; cout << "| Current location is: " << ShowCurLoc() << '\n'; break;
+    case 1: cout << "| Current location is: " << ShowCurLoc(FOREST) << '\n'; break;
+    case 2: cout << "| Current location is: " << ShowCurLoc(MINE) << '\n'; break;
+    case 3: cout << "| Current location is: " << ShowCurLoc(CAVE) << '\n'; break;
+    case 4: cout << "| Current location is: " << ShowCurLoc(SHOP) << '\n'; break;
+    case 5: cout << "| Current location is: " << ShowCurLoc() << '\n'; break;
     default: cout << "| Error!\n"; break;
     }
 
