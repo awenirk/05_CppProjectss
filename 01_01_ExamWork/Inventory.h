@@ -25,8 +25,9 @@ public:
     string ShowTool(ToolsLevel t)const;
     string ShowItem(ItemsType t)const;
     ToolsLevel getTool(int t) const;
-    void SetTool(int t, ToolsLevel tl);
 
+    void SetTool(int t, ToolsLevel tl);
     void AddTool(int type, ToolsLevel tl);
+    bool EquipTool();
 
 };
