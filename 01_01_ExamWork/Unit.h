@@ -15,7 +15,8 @@ using std::rand;
 using std::string;
 using std::exception;
 
-void RoundCout(const std::string& text, int s = 50, int t = 150);
+void Clear();
+void RoundCout(const string& text, int s = 50, int t = 150, bool c = false);
 
 class Unit {
 protected:

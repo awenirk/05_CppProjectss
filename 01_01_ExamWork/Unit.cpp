@@ -1,11 +1,13 @@
 #include "Unit.h"
 
-void RoundCout(const std::string& text, int s, int t) {
+void Clear() { system("cls"); }
+void RoundCout(const string& text, int s, int t, bool c) {
     for (int i = 0; i < text.size(); i++) {
         cout << text[i];
         Sleep(s);
     }
     Sleep(t);
+    if (c) { Clear(); }
 }
 
 #pragma region Constructors
