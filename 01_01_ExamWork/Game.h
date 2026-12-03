@@ -29,6 +29,6 @@ public:
     void showResources() const;
     
     void locationsMenu();
+    void ShowCurLoc() const;
 
-    
 };

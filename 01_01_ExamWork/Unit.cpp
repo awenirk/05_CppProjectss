@@ -1,5 +1,13 @@
 #include "Unit.h"
 
+void RoundCout(const std::string& text, int s, int t) {
+    for (int i = 0; i < text.size(); i++) {
+        cout << text[i];
+        Sleep(s);
+    }
+    Sleep(t);
+}
+
 #pragma region Constructors
 Unit::Unit()
     : name("No name"),
