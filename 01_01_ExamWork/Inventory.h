@@ -3,6 +3,7 @@
 #include "Resource.h"
 
 class Inventory {
+private:
     ToolsLevel EquipedSword;
     ToolsLevel EquipedPickaxe;
     ToolsLevel EquipedAxe;
@@ -20,7 +21,11 @@ public:
     Inventory(ToolsLevel sword, ToolsLevel pickaxe, ToolsLevel axe, ToolsLevel armor);
 
     void Show()const;
+
     string ShowTool(ToolsLevel t)const;
-    void SetTool(int t, ToolsLevel tl);
     ToolsLevel getTool(int t) const;
+    void SetTool(int t, ToolsLevel tl);
+
+    void AddTool(int type, ToolsLevel tl);
+
 };

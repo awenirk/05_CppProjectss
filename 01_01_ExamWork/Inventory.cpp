@@ -15,8 +15,8 @@ void Inventory::Show() const {
     cout << "Armor        : " << ShowTool(EquipedArmor) << '\n';
 }
 
-string Inventory::ShowTool(ToolsLevel t) const {
-    switch (t) {
+string Inventory::ShowTool(ToolsLevel type) const {
+    switch (type) {
     case TOOL_NONE: return "Empty";
     case WOODEN: return "Wooden";
     case STONE: return "Stone";
@@ -27,9 +27,17 @@ string Inventory::ShowTool(ToolsLevel t) const {
     default: return "Unknown";
     }
 }
-
-void Inventory::SetTool(int t, ToolsLevel tl) {
-    switch (t) {
+ToolsLevel Inventory::getTool(int type) const {
+    switch (type) {
+    case 1: return EquipedSword;
+    case 2: return EquipedPickaxe;
+    case 3: return EquipedAxe;
+    case 4: return EquipedArmor;
+    default: return TOOL_NONE;
+    }
+}
+void Inventory::SetTool(int type, ToolsLevel tl) {
+    switch (type) {
     case 1: EquipedSword   = tl; break;
     case 2: EquipedPickaxe = tl; break;
     case 3: EquipedAxe     = tl; break;
@@ -38,12 +46,12 @@ void Inventory::SetTool(int t, ToolsLevel tl) {
     }
 }
 
-ToolsLevel Inventory::getTool(int t) const {
-    switch (t) {
-    case 1: return EquipedSword;
-    case 2: return EquipedPickaxe;
-    case 3: return EquipedAxe;
-    case 4: return EquipedArmor;
-    default: return TOOL_NONE;
+void Inventory::AddTool(int type, ToolsLevel tl) {
+    switch (type) {
+    case 1: Swords.push_back(tl); break;
+    case 2: Pickaxes.push_back(tl); break;
+    case 3: Axes.push_back(tl); break;
+    case 4: Armors.push_back(tl); break;
+    default: break;
     }
 }

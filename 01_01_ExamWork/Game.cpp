@@ -80,7 +80,7 @@ int Game::startMenu() {
         default:cout << "| Error!\n"; break;
         }
         cout << "| Press enter to continue...";
-        _getch();
+        (void)_getch();
         Clear();
     }
 }
@@ -124,7 +124,7 @@ int Game::mainMenu() {
     default: cout << "| Error!\n"; return 1;
     }
     cout << "| Press enter to continue...";
-    _getch();
+    (void)_getch();
     Clear();
     return 1;
 }
@@ -209,7 +209,7 @@ int Game::locationsMenu() {
     }
 
     cout << "| Press enter to continue...";
-    _getch();
+    (void)_getch();
     Clear();
     return 1;
     
