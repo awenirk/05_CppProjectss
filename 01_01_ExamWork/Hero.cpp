@@ -12,7 +12,7 @@ Hero::Hero(string name, int hp, int maxhp, int stamina, int maxstamina, int c, i
 
 void Hero::Show() const {
     Unit::Show();
-    cout << "Coins        : " << coins << '\n';
+    cout << "| Coins        : " << coins << '\n';
 }
 void Hero::ShowHero()const {
     Show();
@@ -27,28 +27,37 @@ void Hero::ShowHero()const {
 void Hero::ShowInv()const {
     inventory.Show();
 }
-void Hero::attack() {
+int Hero::attack() {
+    cout << "| Attack with";
     if (inventory.Sword == TOOL_NONE) {
-        cout << "Attack without weapon\n";
+        cout << "out weapon\n";
+        return 5;
     }
     else if (inventory.Sword == WOODEN) {
-        cout << "Attack with wooden sword!\n";
+        cout << " wooden sword!\n";
+        return 8;
     }
     else if (inventory.Sword == STONE) {
-        cout << "Attack with stone sword!\n";
+        cout << " stone sword!\n";
+        return 10;
     }
     else if (inventory.Sword == COPPER) {
-        cout << "Attack with copper sword!\n";
+        cout << " copper sword!\n";
+        return 12;
     }
     else if (inventory.Sword == IRON) {
-        cout << "Attack with iron sword!\n";
+        cout << " iron sword!\n";
+        return 5;
     }
     else if (inventory.Sword == GOLD) {
-        cout << "Attack with gold sword!\n";
+        cout << " gold sword!\n";
+        return 17;
     }
     else if (inventory.Sword == DIAMOND) {
-        cout << "Attack with diamond sword!\n";
+        cout << " diamond sword!\n";
+        return 20;
     }
+    return 0;
 }
 
 #pragma region Xp metods

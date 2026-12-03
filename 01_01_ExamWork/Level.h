@@ -3,6 +3,7 @@
 using std::cout;
 
 class Level {
+private:
     int level;
     double experience;
     double expToNextLevel;

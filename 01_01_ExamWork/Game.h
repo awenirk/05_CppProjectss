@@ -4,18 +4,30 @@
 #include "Shop.h"
 
 class Game {
+private:
     enum Location { FOREST, MINE, CAVE, SHOP };
 
     Hero hero;
     Location currentLocation;
-
+    string File;
 public:
     Game();
 
     void start();
+    
+    bool startMenu() const;
     bool mainMenu();
+    
+    void ChoiceFile();
+    void SaveToFile() const;
+    void LoadFromFile();
+
     void showOnlyHero() const;
     void showCharacter() const;
     void showInventory() const;
+    void showResources() const;
+    
     void locationsMenu();
+
+    
 };

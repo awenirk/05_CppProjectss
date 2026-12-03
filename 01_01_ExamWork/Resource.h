@@ -30,12 +30,10 @@ protected:
     int diamonds = 0;
 
 public:
-
     void ShowResources()const;
     int getResource(ResourcesType res)const;
     void addResource(ResourcesType res, int count);
     bool useResource(ResourcesType res, int count);
-
 
     /*
     int getWood        () const { return wood;        }

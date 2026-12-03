@@ -5,4 +5,3 @@ class Monster: public Enemy {
     bool isBoss;
 
 };
-

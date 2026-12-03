@@ -14,10 +14,10 @@ Unit::Unit(string n, int h, int mh, int s, int ms)
 #pragma endregion
 
 void Unit::Show() const {
-    cout << "Name         : " << name    << '\n';
-    cout << "Health       : " << left << setw(6) << hp << " | " << left << setw(6) << maxHp << '\n';
-    cout << "Stamina      : " << left << setw(6) << stamina << " | " << left << setw(6) << maxStamina << '\n';
-    cout << "Is alive     : ";
+    cout << "| Name         : " << name    << '\n';
+    cout << "| Health       : " << left << setw(6) << hp << " | " << left << setw(6) << maxHp << '\n';
+    cout << "| Stamina      : " << left << setw(6) << stamina << " | " << left << setw(6) << maxStamina << '\n';
+    cout << "| Is alive     : ";
     if (isAlive) cout << "True\n";
     else cout << "False\n";
 }

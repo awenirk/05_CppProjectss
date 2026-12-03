@@ -7,4 +7,3 @@ public:
     void smelt();
     void craftTool();
 };
-

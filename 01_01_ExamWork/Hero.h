@@ -42,7 +42,7 @@ public:
     void Show()const override;
     void ShowHero()const;
     void ShowInv()const;
-    void attack()override;
+    int attack() override;
 
     bool addXpToHero(int xp);
     bool addXpToFurnace(int xp);

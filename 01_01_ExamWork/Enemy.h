@@ -3,25 +3,17 @@
 #include "Resource.h"
 
 class Enemy: public Unit {
+private:
     int moneyReward = 0;
     ResourcesType dropResource = RES_NONE;
     int resourceDropChance = 0;
     
 public:
     Enemy(string n, int hp, int maxhp, int stamina, int maxstamina,
-        int moneyReward, ResourcesType dropResource, int resDropChance):
-        Unit(n, hp, maxhp, stamina, maxstamina),
-        moneyReward(moneyReward),
-        dropResource(dropResource),
-        resourceDropChance(resDropChance) {}
+        int moneyReward, ResourcesType dropResource, int resDropChance);
 
-    int dropCoins() { return moneyReward; }
-    bool rollDrop() {
-        if (1 + rand() % 100 > resourceDropChance) {
-            cout << "Resourcce droped!\n";
-            return true;
-        }
-    }
+    int dropCoins();
+    bool rollDrop();
     /*
     Item Slots::randomChar() {
         int temp = 1 + rand() % 100;
@@ -35,9 +27,8 @@ public:
     }
     */
 
-    void attack()override {}
+    int attack()override;
 
-    ResourcesType getDropResource() { return dropResource; }
-    void setDropResource(ResourcesType dr) { dropResource = dr; }
+    ResourcesType getDropResource();
+    void setDropResource(ResourcesType dr);
 };
-

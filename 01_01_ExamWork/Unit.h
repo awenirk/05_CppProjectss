@@ -7,8 +7,8 @@
 #include <stdexcept>
 #include <limits>
 
-using std::cin;
 using std::cout;
+using std::cin;
 using std::setw;
 using std::left;
 using std::rand;
@@ -31,7 +31,7 @@ public:
 
     virtual void Show()const;
 
-    virtual void attack() = 0;
+    virtual int attack() = 0;
 
     void takeDamage(int dmg);
     void recoverHp(int recover);

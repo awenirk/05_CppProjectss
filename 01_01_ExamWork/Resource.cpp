@@ -1,7 +1,6 @@
 #include "Resource.h"
 
 void Resources::ShowResources() const {
-    cout << "-=-=-=- Your resources: -=-=-=-\n";
     cout << "Wood         : " << this->wood         << '\n';
     cout << "Planks       : " << this->planks       << '\n';
     cout << "Cobblestone  : " << this->cobblestone  << '\n';
