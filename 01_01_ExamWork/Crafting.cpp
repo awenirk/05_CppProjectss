@@ -136,12 +136,12 @@ void Crafting::craft() {
     case 3:
 #pragma region case 3
         cout << "| -=-=-=-=-=-=-  Pickaxes:  -=-=-=-=-=-\n";
-        cout << "| 1.  1 Wooden pickaxe     <- 2 planks, 3 wood\n";
-        cout << "| 2.  1 Stone pickaxe      <- 2 planks, 5 cobblestone\n";
-        cout << "| 3.  1 Copper pickaxe     <- 3 planks, 5 copper ingot\n";
-        cout << "| 4.  1 Iron pickaxe       <- 3 planks, 7 iron ingot\n";
-        cout << "| 5.  1 Gold pickaxe       <- 3 planks, 7 gold ingot\n";
-        cout << "| 6.  1 Diamond pickaxe    <- 4 planks, 9 diamonds\n";
+        cout << "| 1. Wooden pickaxe     <- 2 planks, 3 wood\n";
+        cout << "| 2. Stone pickaxe      <- 2 planks, 5 cobblestone\n";
+        cout << "| 3. Copper pickaxe     <- 3 planks, 5 copper ingot\n";
+        cout << "| 4. Iron pickaxe       <- 3 planks, 7 iron ingot\n";
+        cout << "| 5. Gold pickaxe       <- 3 planks, 7 gold ingot\n";
+        cout << "| 6. Diamond pickaxe    <- 4 planks, 9 diamonds\n";
         do {
             cout << "| Enter your choice: ";
             try {
@@ -223,12 +223,12 @@ void Crafting::craft() {
     case 4:
 #pragma region case 4
         cout << "| -=-=-=-=-=-=-=-  Axes:  -=-=-=-=-=-=-\n";
-        cout << "| 1.  1 Wooden axe         <- 3 planks, 3 wood\n";
-        cout << "| 2.  1 Stone axe          <- 3 planks, 5 cobblestone\n";
-        cout << "| 3. 1 Copper axe          <- 3 planks, 5 copper ingot\n";
-        cout << "| 4. 1 Iron axe            <- 3 planks, 7 iron ingot\n";
-        cout << "| 5. 1 Gold axe            <- 3 planks, 7 gold ingot\n";
-        cout << "| 6. 1 Diamond axe         <- 4 planks, 9 diamonds\n";
+        cout << "| 1. Wooden axe         <- 3 planks, 3 wood\n";
+        cout << "| 2. Stone axe          <- 3 planks, 5 cobblestone\n";
+        cout << "| 3. Copper axe          <- 3 planks, 5 copper ingot\n";
+        cout << "| 4. Iron axe            <- 3 planks, 7 iron ingot\n";
+        cout << "| 5. Gold axe            <- 3 planks, 7 gold ingot\n";
+        cout << "| 6. Diamond axe         <- 4 planks, 9 diamonds\n";
         do {
             cout << "| Enter your choice: ";
             try {
@@ -310,12 +310,12 @@ void Crafting::craft() {
     case 5:
 #pragma region case 5
         cout << "| -=-=-=-=-=-=-=-  Armors:  -=-=-=-=-=-=-\n";
-        cout << "| 1.  1 Wooden armor       <- 5 planks, 10 wood\n";
-        cout << "| 2.  1 Stone armor        <- 5 planks, 10 cobblestone\n";
-        cout << "| 3. 1 Copper armor        <- 5 planks, 15 copper ingot\n";
-        cout << "| 4. 1 Iron armor          <- 5 planks, 15 iron ingot\n";
-        cout << "| 5. 1 Gold armor          <- 5 planks, 20 gold ingot\n";
-        cout << "| 6. 1 Diamond armor       <- 5 planks, 25 diamonds\n";
+        cout << "| 1. Wooden armor       <- 5 planks, 10 wood\n";
+        cout << "| 2. Stone armor        <- 5 planks, 10 cobblestone\n";
+        cout << "| 3. Copper armor        <- 5 planks, 15 copper ingot\n";
+        cout << "| 4. Iron armor          <- 5 planks, 15 iron ingot\n";
+        cout << "| 5. Gold armor          <- 5 planks, 20 gold ingot\n";
+        cout << "| 6. Diamond armor       <- 5 planks, 25 diamonds\n";
         do {
             cout << "| Enter your choice: ";
             try {

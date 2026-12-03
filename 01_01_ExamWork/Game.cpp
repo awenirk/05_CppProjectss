@@ -11,8 +11,8 @@ void Game::start() {
     bool isRuning = true;
     RoundCout("| -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n", 5);
     RoundCout("| Welcome to my game, about solo leveling!\n", 20);
-    RoundCout("|      So, can we start?    (<^*^>)\n", 15);
     RoundCout("|       (0 - ends game everywhere)\n", 15);
+    RoundCout("|      So, can we start?    (<^*^>)\n", 15);
 
     hero.addCoins(200);
     hero.AddResources(WOOD, 25);

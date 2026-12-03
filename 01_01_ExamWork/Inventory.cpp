@@ -1,5 +1,6 @@
 #include "Inventory.h"
 
+#pragma region Counstructors
 Inventory::Inventory()
     : EquipedSword(TOOL_NONE), EquipedPickaxe(TOOL_NONE),
     EquipedAxe(TOOL_NONE), EquipedArmor(TOOL_NONE) {}
@@ -7,12 +8,48 @@ Inventory::Inventory(ToolsLevel sword,
     ToolsLevel pickaxe, ToolsLevel axe, ToolsLevel armor)
     : EquipedSword(sword), EquipedPickaxe(pickaxe),
     EquipedAxe(axe), EquipedArmor(armor) {}
+#pragma endregion
 
 void Inventory::Show() const {
-    cout << "Sword        : " << ShowTool(EquipedSword) << '\n';
-    cout << "Pickaxe      : " << ShowTool(EquipedPickaxe) << '\n';
-    cout << "Axe          : " << ShowTool(EquipedAxe) << '\n';
-    cout << "Armor        : " << ShowTool(EquipedArmor) << '\n';
+    cout << "| Equipped Sword     : " << ShowTool(EquipedSword) << '\n';
+    cout << "| Equipped Pickaxe   : " << ShowTool(EquipedPickaxe) << '\n';
+    cout << "| Equipped Axe       : " << ShowTool(EquipedAxe) << '\n';
+    cout << "| Equipped Armor     : " << ShowTool(EquipedArmor) << '\n';
+    cout << "| -=-=-=-=- Swords: -=-=-=-=-\n";
+    if (Swords.empty()) { cout << "| Empty\n"; }
+    else {
+        for (int i = 0; i < Swords.size(); i++) {
+            cout << "| " << i + 1 << ". " << ShowTool(Swords[i]) << " sword\n";
+        }
+    }
+    cout << "| -=-=-=-=- Pickaxes: -=-=-=-=-\n";
+    if (Pickaxes.empty()) { cout << "| Empty\n"; }
+    else {
+        for (int i = 0; i < Pickaxes.size(); i++) {
+            cout << "| " << i + 1 << ". " << ShowTool(Pickaxes[i]) << " pickaxe\n";
+        }
+    }
+    cout << "| -=-=-=-=- Axes: -=-=-=-=-\n";
+    if (Axes.empty()) { cout << "| Empty\n"; }
+    else {
+        for (int i = 0; i < Axes.size(); i++) {
+            cout << "| " << i + 1 << ". " << ShowTool(Axes[i]) << " axe\n";
+        }
+    }
+    cout << "| -=-=-=-=- Armors: -=-=-=-=-\n";
+    if (Armors.empty()) { cout << "| Empty\n"; }
+    else {
+        for (int i = 0; i < Armors.size(); i++) {
+            cout << "| " << i + 1 << ". " << ShowTool(Armors[i]) << " armor\n";
+        }
+    }
+    cout << "| -=-=-=-=- Items: -=-=-=-=-\n";
+    if (Items.empty()) { cout << "| Empty\n"; }
+    else {
+        for (int i = 0; i < Items.size(); i++) {
+            cout << "| " << i + 1 << ". " << ShowItem(Items[i]) << '\n';
+        }
+    }
 }
 
 string Inventory::ShowTool(ToolsLevel type) const {
@@ -24,6 +61,15 @@ string Inventory::ShowTool(ToolsLevel type) const {
     case IRON: return "Iron";
     case GOLD: return "Gold";
     case DIAMOND: return "Diamond";
+    default: return "Unknown";
+    }
+}
+string Inventory::ShowItem(ItemsType type) const {
+    switch (type) {
+    case ITEMS_NONE: return "Empty";
+    case POTION_1: return "Potion 1";
+    case POTION_2: return "Potion 2";
+    case POTION_3: return "Potion 3";
     default: return "Unknown";
     }
 }
