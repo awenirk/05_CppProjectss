@@ -127,24 +127,26 @@ bool Inventory::EquipTool() {
         }
     } while (EquipChoice1 != 0 and (EquipChoice1 < 1 or EquipChoice1 > 4));
 
+    #pragma region Switch
     switch (EquipChoice1) {
     case 0: return;
-    case 1:
-#pragma region case 1
+    case 1: {
+    #pragma region case 1
         if (Swords.empty()) { cout << "| Empty\n"; break; }
         else {
+            cout << "| 0. exit.\n";
             for (int i = 0; i < Swords.size(); i++) {
                 cout << "| " << i + 1 << ". " << ShowTool(Swords[i]) << " sword\n";
             }
         }
-
+        int size = Swords.size();
         do {
             cout << "| Enter your choice: ";
             try {
                 if (!(cin >> EquipChoice2))
                     throw std::invalid_argument("Invalid input!");
                 if (EquipChoice2 != 0 and (EquipChoice2 < 1 or EquipChoice2 > Swords.size()))
-                    throw std::out_of_range("Out of range!");
+                    throw std::out_of_range("Number must be between 1 and " + std::to_string(size) + "!");
             }
             catch (const exception& e) {
                 cout << "| Error! " << e.what() << '\n';
@@ -154,22 +156,202 @@ bool Inventory::EquipTool() {
                 cout << "| ";
                 RoundCout(". . .", 500, 0);
             }
-        } while (EquipChoice2 != 0 and (EquipChoice2 < 1 or EquipChoice2 > Swords.size()));
+        } while (EquipChoice2 != 0 and (EquipChoice2 < 1 or EquipChoice2 > size));
 
-        if (EquipChoice2 >= 1 and EquipChoice2 <= Swords.size()) {
-            cout << "Correct choice!\n";
+        if (EquipChoice2 == 0) { break; }
+        if (EquipChoice2 >= 1 and EquipChoice2 <= size) {
             ToolsLevel selectedSword = Swords[EquipChoice2 - 1];
-            SetTool(EquipedSword, selectedSword);
-            Swords.erase(Swords.begin() + EquipChoice2);
+            Swords.erase(Swords.begin() + EquipChoice2 - 1);
+            if (EquipedSword != TOOL_NONE) Swords.push_back(EquipedSword);
+            SetTool(1, selectedSword);
         }
         else { cout << "| Invalid choice!\n"; }
+    }
 #pragma endregion
-    case 2:
-    case 3:
-    case 4:
+    case 2: {
+    #pragma region case 2
+        if (Pickaxes.empty()) { cout << "| Empty\n"; break; }
+        else {
+            cout << "| 0. exit.\n";
+            for (int i = 0; i < Pickaxes.size(); i++) {
+                cout << "| " << i + 1 << ". " << ShowTool(Pickaxes[i]) << " pickaxe\n";
+            }
+        }
+        int size = Pickaxes.size();
+        do {
+            cout << "| Enter your choice: ";
+            try {
+                if (!(cin >> EquipChoice2))
+                    throw std::invalid_argument("Invalid input!");
+                if (EquipChoice2 != 0 and (EquipChoice2 < 1 or EquipChoice2 > Pickaxes.size()))
+                    throw std::out_of_range("Number must be between 1 and " + std::to_string(size) + "!");
+            }
+            catch (const exception& e) {
+                cout << "| Error! " << e.what() << '\n';
+                cin.clear();
+                cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                EquipChoice2 = -1;
+                cout << "| ";
+                RoundCout(". . .", 500, 0);
+            }
+        } while (EquipChoice2 != 0 and (EquipChoice2 < 1 or EquipChoice2 > size));
+
+        if (EquipChoice2 == 0) { break; }
+        if (EquipChoice2 >= 1 and EquipChoice2 <= size) {
+            ToolsLevel selectedPickaxe = Pickaxes[EquipChoice2 - 1];
+            Pickaxes.erase(Pickaxes.begin() + EquipChoice2 - 1);
+            if (EquipedPickaxe != TOOL_NONE) Pickaxes.push_back(EquipedPickaxe);
+            SetTool(2, selectedPickaxe);
+        }
+        else { cout << "| Invalid choice!\n"; }
+    }
+#pragma endregion
+    case 3: {
+    #pragma region case 3
+        if (Axes.empty()) { cout << "| Empty\n"; break; }
+        else {
+            cout << "| 0. exit.\n";
+            for (int i = 0; i < Axes.size(); i++) {
+                cout << "| " << i + 1 << ". " << ShowTool(Axes[i]) << " axe\n";
+            }
+        }
+        int size = Axes.size();
+        do {
+            cout << "| Enter your choice: ";
+            try {
+                if (!(cin >> EquipChoice2))
+                    throw std::invalid_argument("Invalid input!");
+                if (EquipChoice2 != 0 and (EquipChoice2 < 1 or EquipChoice2 > Axes.size()))
+                    throw std::out_of_range("Number must be between 1 and " + std::to_string(size) + "!");
+            }
+            catch (const exception& e) {
+                cout << "| Error! " << e.what() << '\n';
+                cin.clear();
+                cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                EquipChoice2 = -1;
+                cout << "| ";
+                RoundCout(". . .", 500, 0);
+            }
+        } while (EquipChoice2 != 0 and (EquipChoice2 < 1 or EquipChoice2 > size));
+
+        if (EquipChoice2 == 0) { break; }
+        if (EquipChoice2 >= 1 and EquipChoice2 <= size) {
+            ToolsLevel selectedAxe = Axes[EquipChoice2 - 1];
+            Axes.erase(Axes.begin() + EquipChoice2 - 1);
+            if (EquipedAxe != TOOL_NONE) Axes.push_back(EquipedAxe);
+            SetTool(3, selectedAxe);
+        }
+        else { cout << "| Invalid choice!\n"; }
+    }
+#pragma endregion
+    case 4: {
+    #pragma region case 4
+        if (Armors.empty()) { cout << "| Empty\n"; break; }
+        else {
+            cout << "| 0. exit.\n";
+            for (int i = 0; i < Armors.size(); i++) {
+                cout << "| " << i + 1 << ". " << ShowTool(Armors[i]) << " armor\n";
+            }
+        }
+        int size = Armors.size();
+        do {
+            cout << "| Enter your choice: ";
+            try {
+                if (!(cin >> EquipChoice2))
+                    throw std::invalid_argument("Invalid input!");
+                if (EquipChoice2 != 0 and (EquipChoice2 < 1 or EquipChoice2 > Armors.size()))
+                    throw std::out_of_range("Number must be between 1 and " + std::to_string(size) + "!");
+            }
+            catch (const exception& e) {
+                cout << "| Error! " << e.what() << '\n';
+                cin.clear();
+                cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                EquipChoice2 = -1;
+                cout << "| ";
+                RoundCout(". . .", 500, 0);
+            }
+        } while (EquipChoice2 != 0 and (EquipChoice2 < 1 or EquipChoice2 > size));
+
+        if (EquipChoice2 == 0) { break; }
+        if (EquipChoice2 >= 1 and EquipChoice2 <= size) {
+            ToolsLevel selectedArmor = Armors[EquipChoice2 - 1];
+            Armors.erase(Armors.begin() + EquipChoice2 - 1);
+            if (EquipedArmor != TOOL_NONE) Armors.push_back(EquipedArmor);
+            SetTool(4, selectedArmor);
+        }
+        else { cout << "| Invalid choice!\n"; }
+    }
+#pragma endregion
     default: break;
     }
+    #pragma endregion
 
+    cout << "| Press enter to continue...";
+    (void)_getch();
+    Clear();
+}
+bool Inventory::UnequipTool() {
+    int choice = -1;
 
+    cout << "| -=-=-=-=- Unequip Menu -=-=-=-=-\n";
+    cout << "| 1. Sword   : " << ShowTool(EquipedSword) << '\n';
+    cout << "| 2. Pickaxe : " << ShowTool(EquipedPickaxe) << '\n';
+    cout << "| 3. Axe     : " << ShowTool(EquipedAxe) << '\n';
+    cout << "| 4. Armor   : " << ShowTool(EquipedArmor) << '\n';
+    cout << "| 0. Exit\n";
+    do {
+        cout << "| Enter your choice: ";
+        try {
+            if (!(cin >> choice))
+                throw std::invalid_argument("Invalid input!");
+            if (choice < 0 || choice > 4)
+                throw std::out_of_range("Number must be between 0 and 4!");
+        }
+        catch (const exception& e) {
+            cout << "| Error! " << e.what() << '\n';
+            cin.clear();
+            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            choice = -1;
+            cout << "| ";
+            RoundCout(". . .", 500, 0);
+        }
 
+    } while (choice < 0 || choice > 4);
+
+    switch (choice) {
+    case 0: break; 
+    case 1:
+        if (EquipedSword == TOOL_NONE) {
+            cout << "| Sword slot is empty!\n";
+            break;
+        }
+        Swords.push_back(EquipedSword);
+        EquipedSword = TOOL_NONE;
+        break;
+    case 2:
+        if (EquipedPickaxe == TOOL_NONE) {
+            cout << "| Pickaxe slot is empty!\n";
+            break;
+        }
+        Pickaxes.push_back(EquipedPickaxe);
+        EquipedPickaxe = TOOL_NONE;
+        break;
+    case 3:
+        if (EquipedAxe == TOOL_NONE) {
+            cout << "| Axe slot is empty!\n";
+            break;
+        }
+        Axes.push_back(EquipedAxe);
+        EquipedAxe = TOOL_NONE;
+        break;
+    case 4:
+        if (EquipedArmor == TOOL_NONE) {
+            cout << "| Armor slot is empty!\n";
+            break;
+        }
+        Armors.push_back(EquipedArmor);
+        EquipedArmor = TOOL_NONE;
+        break;
+    default: break;
+    }
 }
