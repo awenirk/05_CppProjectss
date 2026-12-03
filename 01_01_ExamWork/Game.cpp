@@ -10,64 +10,66 @@ Game::Game()
 void Game::start() {
     bool isRuning = true;
     RoundCout("| -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n", 5);
-    RoundCout("| Welcome to my game, about solo leveling!\n", 40);
-    RoundCout("|      So, can we start?    (<^*^>)\n", 30);
-    RoundCout("|       (0 - ends game everywhere)\n", 30);
+    RoundCout("| Welcome to my game, about solo leveling!\n", 20);
+    RoundCout("|      So, can we start?    (<^*^>)\n", 15);
+    RoundCout("|       (0 - ends game everywhere)\n", 15);
 
     while (isRuning) {
         if (startMenu()) {
             while (mainMenu()) {
                 // Main menu loop
             }
+            isRuning = false;
         }
         else {
             isRuning = false;
         }
     }
 
-    RoundCout("| Thanks for playing!\n", 70, 0);
+    RoundCout("| Bye bye!\n", 50, 0);
 }
 
 #pragma region Menus
 bool Game::startMenu() {
-    int choice = 0;
-    do {
-        RoundCout("| -=-=-=-=-=-=-=-=- Menu: -=-=-=-=-=-=-=-=-\n", 30, 0);
-        RoundCout("| 1. Start!              | :]\n", 30, 0);
-        RoundCout("| 2. Load save from file | :)\n", 30, 0);
-        RoundCout("| 3. Write save to file  | :)\n", 30, 0);
-        RoundCout("| 4. Close game          | :[\n", 30, 0);
-        RoundCout("| Enter your choice: ", 30, 0);
-        try {
-            if (!(cin >> choice))
-                throw std::invalid_argument("Invalid input!");
-            if (choice != 0 and (choice < 1 or choice > 4))
-                throw std::out_of_range("Number must be between 1 and 4!");
-        }
-        catch (const exception& e) {
-            cout << "| Error! " << e.what() << '\n';
-            cin.clear();
-            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
-            choice = -1;
-            cout << "| ";
-            RoundCout("...", 500, 0, true);
-        }
-    } while (choice != 0 and (choice < 1 or choice > 4));
+    while (true) {
+        int choice = 0;
+        do {
+            RoundCout("| -=-=-=-=-=-=-=-=- Menu: -=-=-=-=-=-=-=-=-\n", 10, 0);
+            RoundCout("| 1. Start!              | :]\n", 15, 0);
+            RoundCout("| 2. Load save from file | :)\n", 15, 0);
+            RoundCout("| 3. Write save to file  | :)\n", 15, 0);
+            RoundCout("| 4. Close game          | :[\n", 15, 0);
+            RoundCout("| Enter your choice: ", 30, 0);
+            try {
+                if (!(cin >> choice))
+                    throw std::invalid_argument("Invalid input!");
+                if (choice != 0 and (choice < 1 or choice > 4))
+                    throw std::out_of_range("Number must be between 1 and 4!");
+            }
+            catch (const exception& e) {
+                cout << "| Error! " << e.what() << '\n';
+                cin.clear();
+                cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                choice = -1;
+                cout << "| ";
+                RoundCout("...", 500, 0, true);
+            }
+        } while (choice != 0 and (choice < 1 or choice > 4));
     
     
-    Clear();
-    switch (choice) {
-    case 0:
-    case 4: cout << "| Bye bye!\n"; return false;
-    case 1: break;
-    case 2: ChoiceFile(); LoadFromFile(); break;
-    case 3: ChoiceFile(); SaveToFile(); break;
-    default:cout << "| Error!\n"; break;
+        Clear();
+        switch (choice) {
+        case 0:
+        case 4: RoundCout("| Thanks for playing!\n"); return false;
+        case 1: return true;
+        case 2: ChoiceFile(); LoadFromFile(); break;
+        case 3: ChoiceFile(); SaveToFile(); break;
+        default:cout << "| Error!\n"; break;
+        }
+        cout << "| Press enter to continue...";
+        _getch();
+        Clear();
     }
-    cout << "| Press enter to continue...";
-    _getch();
-    Clear();
-    return true;
 }
 // Just a comment for better readability
 bool Game::mainMenu() {
@@ -93,13 +95,13 @@ bool Game::mainMenu() {
             cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
             choice = -1;
             cout << "| ";
-            RoundCout(". . .", 1000, 0, true);
+            RoundCout(". . .", 500, 0, true);
         }
     } while (choice != 0 and (choice < 1 or choice > 6));
 
     Clear();
     switch (choice) {
-    case 0: cout << "| Bye bye!\n"; return false;
+    case 0: cout << "| Thanks for playing!\n"; return false;
     case 1: return locationsMenu();
     case 2: showCharacter(); break;
     case 3: showInventory(); break;
@@ -174,13 +176,13 @@ bool Game::locationsMenu() {
             cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
             choice = -1;
             cout << "| ";
-            RoundCout(". . .", 1000, 0, true);
+            RoundCout(". . .", 500, 0, true);
         }
     } while (choice != 0 and (choice < 1 or choice > 5));
 
     Clear();
     switch (choice) { 
-    case 0: cout << "| Bye bye!\n"; return false;
+    case 0: cout << "| Thanks for playing!\n"; return false;
     case 1: cout << "| Current location is: " << ShowCurLoc(FOREST) << '\n'; break;
     case 2: cout << "| Current location is: " << ShowCurLoc(MINE) << '\n'; break;
     case 3: cout << "| Current location is: " << ShowCurLoc(CAVE) << '\n'; break;
@@ -195,6 +197,7 @@ bool Game::locationsMenu() {
     return true;
     
 }
+// Just a comment for better readability
 string Game::ShowCurLoc(Location loc) {
     switch (currentLocation = loc) {
     case Game::FOREST: return "Forest";
