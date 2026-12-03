@@ -79,7 +79,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 2) and HasResource(WOOD, 2)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(WOOD, 2);
-                hero.setTool(1, WOODEN);
+                hero.addTool(1, WOODEN);
                 hero.addXpToHero(15);
                 cout << "| Crafted 1 Wooden sword!\n";
             }
@@ -88,7 +88,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 2) and HasResource(COBBLESTONR, 3)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(COBBLESTONR, 3);
-                hero.setTool(1, STONE);
+                hero.addTool(1, STONE);
                 hero.addXpToHero(20);
                 cout << "| Crafted 1 Stone sword!\n";
             }
@@ -97,7 +97,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 2) and HasResource(COPPER_INGOT, 3)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(COPPER_INGOT, 3);
-                hero.setTool(1, COPPER);
+                hero.addTool(1, COPPER);
                 hero.addXpToHero(25);
                 cout << "| Crafted 1 Copper sword!\n";
             }
@@ -106,7 +106,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 2) and HasResource(IRON_INGOT, 5)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(IRON_INGOT, 5);
-                hero.setTool(1, IRON);
+                hero.addTool(1, IRON);
                 hero.addXpToHero(30);
                 cout << "| Crafted 1 Iron sword!\n";
             }
@@ -115,7 +115,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 2) and HasResource(GOLD_INGOT, 5)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(GOLD_INGOT, 5);
-                hero.setTool(1, GOLD);
+                hero.addTool(1, GOLD);
                 hero.addXpToHero(40);
                 cout << "| Crafted 1 Gold sword!\n";
             }
@@ -124,13 +124,14 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 3) and HasResource(DIAMONDS, 7)) {
                 hero.UseResources(PLANKS, 3);
                 hero.UseResources(DIAMONDS, 7);
-                hero.setTool(1, DIAMOND);
+                hero.addTool(1, DIAMOND);
                 hero.addXpToHero(50);
                 cout << "| Crafted 1 Diamond sword!\n";
             }
             else { cout << "| Not enough resources!\n"; } break;
         default: break;
         }
+        break;
 #pragma endregion
     case 3:
 #pragma region case 3
@@ -165,7 +166,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 2) and HasResource(WOOD, 3)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(WOOD, 3);
-                hero.setTool(2, WOODEN);
+                hero.addTool(2, WOODEN);
                 hero.addXpToHero(15);
                 cout << "| Crafted 1 Wooden pickaxe!\n";
             }
@@ -174,7 +175,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 2) and HasResource(COBBLESTONR, 5)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(COBBLESTONR, 5);
-                hero.setTool(2, STONE);
+                hero.addTool(2, STONE);
                 hero.addXpToHero(20);
                 cout << "| Crafted 1 Stone pickaxe!\n";
             }
@@ -183,7 +184,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 3) and HasResource(COPPER_INGOT, 5)) {
                 hero.UseResources(PLANKS, 3);
                 hero.UseResources(COPPER_INGOT, 5);
-                hero.setTool(2, COPPER);
+                hero.addTool(2, COPPER);
                 hero.addXpToHero(25);
                 cout << "| Crafted 1 Copper pickaxe!\n";
             }
@@ -192,7 +193,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 3) and HasResource(IRON_INGOT, 7)) {
                 hero.UseResources(PLANKS, 3);
                 hero.UseResources(IRON_INGOT, 7);
-                hero.setTool(2, IRON);
+                hero.addTool(2, IRON);
                 hero.addXpToHero(30);
                 cout << "| Crafted 1 Iron pickaxe!\n";
             }
@@ -201,7 +202,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 3) and HasResource(GOLD_INGOT, 7)) {
                 hero.UseResources(PLANKS, 3);
                 hero.UseResources(GOLD_INGOT, 7);
-                hero.setTool(2, GOLD);
+                hero.addTool(2, GOLD);
                 hero.addXpToHero(40);
                 cout << "| Crafted 1 Gold pickaxe!\n";
             }
@@ -210,13 +211,14 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 4) and HasResource(DIAMONDS, 9)) {
                 hero.UseResources(PLANKS, 4);
                 hero.UseResources(DIAMONDS, 9);
-                hero.setTool(2, DIAMOND);
+                hero.addTool(2, DIAMOND);
                 hero.addXpToHero(50);
                 cout << "| Crafted 1 Diamond pickaxe!\n";
             }
             else { cout << "| Not enough resources!\n"; } break;
         default: break;
         }
+        break;
 #pragma endregion
     case 4:
 #pragma region case 4
@@ -251,7 +253,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 3) and HasResource(WOOD, 3)) {
                 hero.UseResources(PLANKS, 3);
                 hero.UseResources(WOOD, 3);
-                hero.setTool(3, WOODEN);
+                hero.addTool(3, WOODEN);
                 hero.addXpToHero(15);
                 cout << "| Crafted 1 Wooden axe!\n";
             }
@@ -260,7 +262,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 3) and HasResource(COBBLESTONR, 5)) {
                 hero.UseResources(PLANKS, 3);
                 hero.UseResources(COBBLESTONR, 5);
-                hero.setTool(3, STONE);
+                hero.addTool(3, STONE);
                 hero.addXpToHero(20);
                 cout << "| Crafted 1 Stone axe!\n";
             }
@@ -269,7 +271,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 3) and HasResource(COPPER_INGOT, 5)) {
                 hero.UseResources(PLANKS, 3);
                 hero.UseResources(COPPER_INGOT, 5);
-                hero.setTool(3, COPPER);
+                hero.addTool(3, COPPER);
                 hero.addXpToHero(25);
                 cout << "| Crafted 1 Copper axe!\n";
             }
@@ -278,7 +280,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 3) and HasResource(IRON_INGOT, 7)) {
                 hero.UseResources(PLANKS, 3);
                 hero.UseResources(IRON_INGOT, 7);
-                hero.setTool(3, IRON);
+                hero.addTool(3, IRON);
                 hero.addXpToHero(30);
                 cout << "| Crafted 1 Iron axe!\n";
             }
@@ -287,7 +289,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 3) and HasResource(GOLD_INGOT, 7)) {
                 hero.UseResources(PLANKS, 3);
                 hero.UseResources(GOLD_INGOT, 7);
-                hero.setTool(3, GOLD);
+                hero.addTool(3, GOLD);
                 hero.addXpToHero(40);
                 cout << "| Crafted 1 Gold axe!\n";
             }
@@ -296,13 +298,14 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 4) and HasResource(DIAMONDS, 9)) {
                 hero.UseResources(PLANKS, 4);
                 hero.UseResources(DIAMONDS, 9);
-                hero.setTool(3, DIAMOND);
+                hero.addTool(3, DIAMOND);
                 hero.addXpToHero(50);
                 cout << "| Crafted 1 Diamond axe!\n";
             }
             else { cout << "| Not enough resources!\n"; } break;
         default: break;
         }
+        break;
 #pragma endregion
     case 5:
 #pragma region case 5
@@ -337,7 +340,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 5) and HasResource(WOOD, 10)) {
                 hero.UseResources(PLANKS, 5);
                 hero.UseResources(WOOD, 10);
-                hero.setTool(4, WOODEN);
+                hero.addTool(4, WOODEN);
                 hero.addXpToHero(35);
                 cout << "| Crafted 1 Wooden armor!\n";
             }
@@ -346,7 +349,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 5) and HasResource(COBBLESTONR, 10)) {
                 hero.UseResources(PLANKS, 5);
                 hero.UseResources(COBBLESTONR, 10);
-                hero.setTool(4, STONE);
+                hero.addTool(4, STONE);
                 hero.addXpToHero(50);
                 cout << "| Crafted 1 Stone armor!\n";
             }
@@ -355,7 +358,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 5) and HasResource(COPPER_INGOT, 15)) {
                 hero.UseResources(PLANKS, 5);
                 hero.UseResources(COPPER_INGOT, 15);
-                hero.setTool(4, COPPER);
+                hero.addTool(4, COPPER);
                 hero.addXpToHero(65);
                 cout << "| Crafted 1 Copper armor!\n";
             }
@@ -364,7 +367,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 5) and HasResource(IRON_INGOT, 15)) {
                 hero.UseResources(PLANKS, 5);
                 hero.UseResources(IRON_INGOT, 15);
-                hero.setTool(4, IRON);
+                hero.addTool(4, IRON);
                 hero.addXpToHero(70);
                 cout << "| Crafted 1 Iron armor!\n";
             }
@@ -373,7 +376,7 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 5) and HasResource(GOLD_INGOT, 20)) {
                 hero.UseResources(PLANKS, 5);
                 hero.UseResources(GOLD_INGOT, 20);
-                hero.setTool(4, GOLD);
+                hero.addTool(4, GOLD);
                 hero.addXpToHero(85);
                 cout << "| Crafted 1 Gold armor!\n";
             }
@@ -382,13 +385,14 @@ void Crafting::craft() {
             if (HasResource(PLANKS, 5) and HasResource(DIAMONDS, 25)) {
                 hero.UseResources(PLANKS, 5);
                 hero.UseResources(DIAMONDS, 25);
-                hero.setTool(4, DIAMOND);
+                hero.addTool(4, DIAMOND);
                 hero.addXpToHero(100);
                 cout << "| Crafted 1 Diamond armor!\n";
             }
             else { cout << "| Not enough resources!\n"; } break;
         default: break;
         }
+        break;
 #pragma endregion
     default: break;
     }

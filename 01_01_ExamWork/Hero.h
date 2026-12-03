@@ -45,5 +45,6 @@ public:
     void AddResources(ResourcesType res, int count = 1);
     bool UseResources(ResourcesType res, int count = 1);
 
-    void setTool(int t, ToolsLevel tl);
+    void setTool(int type, ToolsLevel tl);
+    void addTool(int type, ToolsLevel tl);
 };

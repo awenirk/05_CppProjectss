@@ -48,7 +48,7 @@ int Hero::attack() {
     }
     else if (inventory.getTool(1) == IRON) {
         cout << " iron sword!\n";
-        return 5;
+        return 15;
     }
     else if (inventory.getTool(1) == GOLD) {
         cout << " gold sword!\n";
@@ -96,6 +96,9 @@ void Hero::AddResources(ResourcesType res, int count) { resources.addResource(re
 bool Hero::UseResources(ResourcesType res, int count) { return resources.useResource(res, count); }
 #pragma endregion
 
-void Hero::setTool(int t, ToolsLevel tl) {
-    inventory.SetTool(t, tl);
+void Hero::setTool(int type, ToolsLevel tl) {
+    inventory.SetTool(type, tl);
+}
+void Hero::addTool(int type, ToolsLevel tl) {
+    inventory.AddTool(type, tl);
 }
