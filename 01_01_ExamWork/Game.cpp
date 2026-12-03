@@ -143,7 +143,7 @@ void Game::showResources() const {
 
 void Game::locationsMenu() {
     int choice = 0;
-    cout << "| Your current location: " << currentLocation << '\n';
+    cout << "| Your current location: " << ShowCurLoc() << '\n';
     cout << "| Where are you traveling this time?\n";
     cout << "| 1. Forest\n";
     cout << "| 2. Mine\n";
@@ -155,8 +155,8 @@ void Game::locationsMenu() {
         try {
             if (!(cin >> choice))
                 throw std::invalid_argument("Invalid input!");
-            if (choice < 1 or choice > 4)
-                throw std::out_of_range("Number must be between 1 and 4!");
+            if (choice < 1 or choice > 5)
+                throw std::out_of_range("Number must be between 1 and 5!");
         }
         catch (const exception& e) {
             cout << "| Error! " << e.what() << '\n';
@@ -164,10 +164,11 @@ void Game::locationsMenu() {
             cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
             choice = 0;
         }
-    } while (choice < 1 || choice > 5);
+    } while (choice != 0 and (choice < 1 or choice > 5));
 
     Clear();
     switch (choice) {
+    case 0: cout << "| Bye bye!\n"; break;
     case 1: ; cout << "| Current location is: " << (currentLocation = FOREST) << '\n'; break;
     case 2: ; cout << "| Current location is: " << (currentLocation = MINE) << '\n'; break;
     case 3: ; cout << "| Current location is: " << (currentLocation = CAVE) << '\n'; break;
@@ -180,12 +181,12 @@ void Game::locationsMenu() {
     _getch();
     Clear();
 }
-void Game::ShowCurLoc() const {
+string Game::ShowCurLoc() const {
     switch (currentLocation) {
-    case Game::FOREST: cout << "Forest"; break;
-    case Game::MINE: cout << "Mine"; break;
-    case Game::CAVE: cout << "Cave"; break;
-    case Game::SHOP: cout << "Shop"; break;
+    case Game::FOREST: return "Forest";
+    case Game::MINE: return "Mine";
+    case Game::CAVE: return "Cave";
+    case Game::SHOP: return "Shop";
     default: cout << "Unknown location";break;
     }
 }
