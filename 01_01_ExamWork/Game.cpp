@@ -1,11 +1,9 @@
 #include "Game.h"
 
-#pragma region Constructor
 Game::Game()
     : hero("Hero", 100, 100, 50, 50, 0, 1, 0, 100, 1, 0, 100),
     crafting(hero),
     currentLocation(FOREST) {}
-#pragma endregion
 
 void Game::start() {
     bool isRuning = true;
@@ -117,8 +115,8 @@ int Game::mainMenu() {
         try {
             if (!(cin >> choice))
                 throw std::invalid_argument("Invalid input!");
-            if (choice != 0 and (choice < 1 or choice > 8))
-                throw std::out_of_range("Number must be between 1 and 8!");
+            if (choice != 0 and (choice < 1 or choice > 9))
+                throw std::out_of_range("Number must be between 1 and 9!");
         }
         catch (const exception& e) {
             cout << "Error! " << e.what() << '\n';
@@ -128,7 +126,7 @@ int Game::mainMenu() {
             cout << "| ";
             RoundCout(". . .", 500, 0, true);
         }
-    } while (choice != 0 and (choice < 1 or choice > 8));
+    } while (choice != 0 and (choice < 1 or choice > 9));
 
     Clear();
     switch (choice) {
@@ -140,16 +138,14 @@ int Game::mainMenu() {
     case 5: crafting.craft(); return 1;
     case 6: equipmentMenu(); return 1;
     case 7: unequipmentMenu(); return 1;
-    /*
     case 8:
         switch (currentLocation) {
-        case Game::FOREST: ChopWood(); break;
-        case Game::MINE: MineOre(); break;
-        case Game::CAVE: ExploreCave(); break;
-        case Game::SHOP: OpenShop(); break;
-        default: break;
+        case Game::FOREST: ChopWood(); return 1;
+            // case Game::MINE: MineOre(); break;
+            // case Game::CAVE: ExploreCave(); break;
+            // case Game::SHOP: OpenShop(); break;
+        default: cout << "Error!\n"; return 1;
         }
-    */
     case 9: return 2;
     default: cout << "| Error!\n"; return 1;
     }
@@ -265,4 +261,25 @@ void Game::equipmentMenu() {
 void Game::unequipmentMenu() {
     hero.UnequipTool();
 }
+#pragma endregion
+
+#pragma region Dynamyc menu methods
+void Game::ChopWood() {
+    int woodAmount = 1;
+    ToolsLevel tl = hero.getToolLevel(3);
+    cout << "| Your axe is " << hero.ShowTool(tl) << "!\n";
+    switch (tl) {
+    case TOOL_NONE: break;
+    case WOODEN:  woodAmount = 2; break;
+    case STONE:   woodAmount = 3; break;
+    case COPPER:  woodAmount = 5; break;
+    case IRON:    woodAmount = 7; break;
+    case GOLD:    woodAmount = 9; break;
+    case DIAMOND: woodAmount = 10; break;
+    default: break;
+    }
+    hero.AddResources(WOOD, woodAmount);
+    cout << "| You collected " << woodAmount << " wood!\n";
+}
+
 #pragma endregion

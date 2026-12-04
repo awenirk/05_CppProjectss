@@ -45,6 +45,8 @@ public:
     void AddResources(ResourcesType res, int count = 1);
     bool UseResources(ResourcesType res, int count = 1);
 
+    string ShowTool(ToolsLevel type) const;
+    ToolsLevel getToolLevel(int type);
     void setTool(int type, ToolsLevel tl);
     void addTool(int type, ToolsLevel tl);
     

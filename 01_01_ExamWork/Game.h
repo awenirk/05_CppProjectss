@@ -34,4 +34,7 @@ public:
 
     void equipmentMenu();
     void unequipmentMenu();
+
+    void ChopWood();
+
 };

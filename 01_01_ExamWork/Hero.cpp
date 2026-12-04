@@ -96,6 +96,12 @@ void Hero::AddResources(ResourcesType res, int count) { resources.addResource(re
 bool Hero::UseResources(ResourcesType res, int count) { return resources.useResource(res, count); }
 #pragma endregion
 
+string Hero::ShowTool(ToolsLevel type) const {
+    return inventory.ShowTool(type);
+}
+ToolsLevel Hero::getToolLevel(int type) {
+    return (inventory.getTool(type));
+}
 void Hero::setTool(int type, ToolsLevel tl) {
     inventory.SetTool(type, tl);
 }
