@@ -129,7 +129,7 @@ void Inventory::EquipTool() {
     } while (EquipChoice1 != 0 and (EquipChoice1 < 1 or EquipChoice1 > 4));
 
     switch (EquipChoice1) {
-    case 0: return;
+    case 0: Clear(); return;
     case 1: {
         if (Swords.empty()) { cout << "| Empty\n"; break; }
         else {
@@ -171,6 +171,7 @@ void Inventory::EquipTool() {
             cin.get();
         }
         else { cout << "| Invalid choice!\n"; }
+        break;
     }
     case 2: {
         if (Pickaxes.empty()) { cout << "| Empty\n"; break; }
@@ -213,6 +214,7 @@ void Inventory::EquipTool() {
             cin.get();
         }
         else { cout << "| Invalid choice!\n"; }
+        break;
     }
     case 3: {
         if (Axes.empty()) { cout << "| Empty\n"; break; }
@@ -255,6 +257,7 @@ void Inventory::EquipTool() {
             cin.get();
         }
         else { cout << "| Invalid choice!\n"; }
+        break;
     }
     case 4: {
         if (Armors.empty()) { cout << "| Empty\n"; break; }
@@ -297,6 +300,7 @@ void Inventory::EquipTool() {
             cin.get();
         }
         else { cout << "| Invalid choice!\n"; }
+        break;
     }
     default: break;
     }
@@ -333,7 +337,7 @@ void Inventory::UnequipTool() {
     } while (choice < 0 || choice > 4);
 
     switch (choice) {
-    case 0: return; 
+    case 0: Clear(); return;
     case 1: {
         if (EquipedSword == TOOL_NONE) {
             cout << "| Sword slot is empty!\n";

@@ -104,7 +104,15 @@ int Game::mainMenu() {
         cout << "| 5. Crafts\n";
         cout << "| 6. Equip tool/armor\n";
         cout << "| 7. Unequip tool/armor\n";
-        cout << "| 8. Back to main menu\n";
+        cout << "| 8. ";
+        switch (currentLocation) {
+        case Game::FOREST: cout << "Chop Wood\n"; break;
+        case Game::MINE: cout << "Mine Ore\n"; break;
+        case Game::CAVE: cout << "Explore Cave\n"; break;
+        case Game::SHOP: cout << "Open Shop\n"; break;
+        default: break;
+        }
+        cout << "| 9. Back to main menu\n";
         cout << "| Enter your choice: ";
         try {
             if (!(cin >> choice))
@@ -132,7 +140,17 @@ int Game::mainMenu() {
     case 5: crafting.craft(); return 1;
     case 6: equipmentMenu(); return 1;
     case 7: unequipmentMenu(); return 1;
-    case 8: return 2;
+    /*
+    case 8:
+        switch (currentLocation) {
+        case Game::FOREST: ChopWood(); break;
+        case Game::MINE: MineOre(); break;
+        case Game::CAVE: ExploreCave(); break;
+        case Game::SHOP: OpenShop(); break;
+        default: break;
+        }
+    */
+    case 9: return 2;
     default: cout << "| Error!\n"; return 1;
     }
     cout << "| Press enter to continue...";
