@@ -34,6 +34,7 @@ public:
 
     bool addXpToHero(int xp);
     bool addXpToFurnace(int xp);
+    int getFurnaceLevel() const;
 
     void addCoins(int coins);
     bool spendCoins(int used);

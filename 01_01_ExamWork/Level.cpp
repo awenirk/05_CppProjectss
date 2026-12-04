@@ -6,6 +6,10 @@ void Level::ShowLevel() const {
     cout << "| Exp to next level : " << expToNextLevel << '\n';
 }
 
+int Level::getLevel() const {
+    return level;
+}
+
 void Level::levelUp() {
     experience -= expToNextLevel;
     level++;

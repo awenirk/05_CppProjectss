@@ -70,7 +70,20 @@ bool Hero::addXpToHero(int xp) {
     return false;
 }
 bool Hero::addXpToFurnace(int xp) {
-    return furnaceLevel.addExperience(xp);
+    int oldLevel = furnaceLevel.getLevel();
+
+    if (furnaceLevel.addExperience(xp)) {
+        int newLevel = furnaceLevel.getLevel();
+
+        for (int i = oldLevel + 1; i <= newLevel; i++) {
+            cout << "| Furnace level up! New level: " << i << "!\n";
+        }
+        return true;
+    }
+    return false;
+}
+int Hero::getFurnaceLevel() const {
+    return furnaceLevel.getLevel();
 }
 #pragma endregion
 

@@ -14,6 +14,7 @@ public:
         : level(l), experience(e), expToNextLevel(etnl) {}
 
     void ShowLevel()const;
+    int getLevel() const;
     void levelUp();
     bool addExperience(int xp);
 

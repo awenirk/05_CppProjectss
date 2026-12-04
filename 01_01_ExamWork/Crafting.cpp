@@ -1,4 +1,5 @@
 #include "Crafting.h"
+#include <random>
 
 Crafting::Crafting(Hero& h) : hero(h) {}
 
@@ -493,16 +494,57 @@ void Crafting::smelt() {
         return;
     }
 
+
+    int furnaceLevel = hero.getFurnaceLevel();
+
+    // Calculate bonus chances.
+    int extraIngotChance = (furnaceLevel - 1) * 5;
+    int fuelSavingChance = (furnaceLevel - 1) * 3;
+
+    // Set maximum chances.
+    if (extraIngotChance > 25)
+        extraIngotChance = 25;
+
+    if (fuelSavingChance > 15)
+        fuelSavingChance = 15;
+
+    // Generate random numbers.
+    static std::mt19937 generator(std::random_device{}());
+    std::uniform_int_distribution<int> chance(1, 100);
+
+    // Check extra ingot chance.
+    int extraIngots = 0;
+
+    if (chance(generator) <= extraIngotChance) {
+        extraIngots = 1;
+    }
+
+    // Check fuel saving chance.
+    bool saveFuel = chance(generator) <= fuelSavingChance;
+
+    // Consume resources.
     hero.UseResources(oreType, oreAmount);
-    hero.UseResources(fuelType, 1);
-    hero.AddResources(ingotType, oreAmount);
+    if (!saveFuel) {
+        hero.UseResources(fuelType, 1);
+    }
+    int totalIngots = oreAmount + extraIngots;
+
+    hero.AddResources(ingotType, totalIngots);
     hero.addXpToFurnace(oreAmount * 10);
     hero.addXpToHero(oreAmount * 15);
 
-    cout << "| Successfully smelted " << oreAmount << " ingot(s)!\n";
-    cout << "| Press enter to continue...";
-    (void)_getch();
-    Clear();
+    cout << "| Furnace level: " << furnaceLevel << '\n';
+    cout << "| Extra ingot chance: " << extraIngotChance << "%\n";
+    cout << "| Fuel saving chance: " << fuelSavingChance << "%\n";
+    cout << "| -------------------------------\n";
+    cout << "| Successfully smelted " << totalIngots << " ingot(s)!\n";
+
+    if (extraIngots > 0)
+        cout << "| Bonus! You received an extra ingot!\n";
+    if (saveFuel)
+        cout << "| Bonus! You saved your fuel!\n";
+    else
+        cout << "| Fuel consumed.\n";
 }
 
 void Crafting::craftTool() {
