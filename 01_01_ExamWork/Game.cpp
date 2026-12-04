@@ -294,56 +294,80 @@ void Game::ChopWood() {
 }
 void Game::MineOre() {
     ToolsLevel tl = hero.getToolLevel(2);
+
+    cout << "| Mine level: " << currentMineLevel << '\n';
     cout << "| Your pickaxe is " << hero.ShowTool(tl) << "!\n";
+
     ResourcesType resource = RES_NONE;
+    ToolsLevel requiredPickaxe = TOOL_NONE;
     string resourceName;
-    int amount = 0;
-    switch (tl) {
-    case TOOL_NONE: {
+
+    // Choose resource and required pickaxe.
+    switch (currentMineLevel) {
+    case 1:
+        resource = COBBLESTONR;
+        resourceName = "Cobblestone";
+        requiredPickaxe = WOODEN;
+        break;
+    case 2:
+        resource = COPPER_ORE;
+        resourceName = "Copper Ore";
+        requiredPickaxe = STONE;
+        break;
+    case 3:
+        resource = IRON_ORE;
+        resourceName = "Iron Ore";
+        requiredPickaxe = COPPER;
+        break;
+    case 4:
+        resource = GOLD_ORE;
+        resourceName = "Gold Ore";
+        requiredPickaxe = IRON;
+        break;
+    case 5:
+        resource = DIAMONDS;
+        resourceName = "Diamonds";
+        requiredPickaxe = GOLD;
+        break;
+    default:
+        cout << "| Invalid mine level!\n";
+        return;
+    }
+
+    // Check pickaxe.
+    if (tl == TOOL_NONE) {
         cout << "| You need a pickaxe to mine!\n";
         return;
     }
-    case WOODEN: {
-        resource = COBBLESTONR;
-        resourceName = "Cobblestone";
-        amount = 2;
-        break;
+
+    if (tl < requiredPickaxe) {
+        cout << "| Your pickaxe is too weak for this mine!\n";
+        cout << "| Required pickaxe: "
+            << hero.ShowTool(requiredPickaxe) << '\n';
+        return;
     }
-    case STONE: {
-        resource = COPPER_ORE;
-        resourceName = "Copper Ore";
-        amount = 3;
-        break;
-    }
-    case COPPER: {
-        resource = IRON_ORE;
-        resourceName = "Iron Ore";
-        amount = 5;
-        break;
-    }
-    case IRON: {
-        resource = GOLD_ORE;
-        resourceName = "Gold Ore";
-        amount = 7;
-        break;
-    }
-    case GOLD: {
-        resource = DIAMONDS;
-        resourceName = "Diamonds";
-        amount = 9;
-        break;
-    }
-    case DIAMOND: {
-        resource = DIAMONDS;
-        resourceName = "Diamonds";
-        amount = 10;
-        break;
-    }
-    default: cout << "| Something went wrong!\n"; return;
-    }
+
+    // Calculate main resource amount.
+    int amount = 2 + ((int)tl - (int)requiredPickaxe) * 2;
+
     hero.AddResources(resource, amount);
-    cout << "| You collected " << amount << " * "
+
+    cout << "| You collected " << amount << " "
         << resourceName << "!\n";
+
+    // Check coal drop.
+    if (currentMineLevel >= 2) {
+        int coalChance = rand() % 100 + 1;
+
+        if (coalChance <= 30) {
+            int coalAmount = rand() % 3 + 1;
+
+            hero.AddResources(COAL, coalAmount);
+
+            cout << "| You found " << coalAmount
+                << " Coal!\n";
+        }
+    }
 
     cout << "| Press enter to continue...";
     (void)_getch();
@@ -420,27 +444,27 @@ bool Game::unlockMine(int level) {
 
     switch (level) {
     case 2: {
-        resource = COPPER_ORE;
+        resource = COBBLESTONR;
         requiredAmount = 30;
-        resourceName = "Copper Ore";
+        resourceName = "Cobblestone";
         break;
     }
     case 3: {
-        resource = IRON_ORE;
+        resource = COPPER_ORE;
         requiredAmount = 40;
-        resourceName = "Iron Ore";
+        resourceName = "Copper Ore";
         break;
     }
     case 4: {
-        resource = GOLD_ORE;
+        resource = IRON_ORE;
         requiredAmount = 50;
-        resourceName = "Gold Ore";
+        resourceName = "Iron Ore";
         break;
     }
     case 5: {
-        resource = DIAMONDS;
+        resource = GOLD_ORE;
         requiredAmount = 25;
-        resourceName = "Diamonds";
+        resourceName = "Gold Ore";
         break;
     }
     default:

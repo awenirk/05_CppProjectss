@@ -499,22 +499,31 @@ void Crafting::smelt() {
 
     int furnaceLevel = hero.getFurnaceLevel();
 
+    // Calculate bonus chances.
     int extraIngotChance = (furnaceLevel - 1) * 5;
     int fuelSavingChance = (furnaceLevel - 1) * 3;
 
+    // Set maximum chances.
     if (extraIngotChance > 25)
         extraIngotChance = 25;
 
     if (fuelSavingChance > 15)
         fuelSavingChance = 15;
 
+    // Generate random numbers.
+    int extraChanceRoll = rand() % 100 + 1;
+    int fuelChanceRoll = rand() % 100 + 1;
+
+    // Check extra ingot chance.
     int extraIngots = 0;
 
-    if (rand() % 100 + 1 <= extraIngotChance)
+    if (extraChanceRoll <= extraIngotChance)
         extraIngots = 1;
 
-    bool saveFuel = rand() % 100 + 1 <= fuelSavingChance;
+    // Check fuel saving chance.
+    bool saveFuel = fuelChanceRoll <= fuelSavingChance;
 
+    // Consume resources.
     hero.UseResources(oreType, oreAmount);
 
     if (!saveFuel)

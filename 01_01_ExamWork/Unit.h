@@ -8,6 +8,7 @@
 #include <limits>
 #include <vector>
 #include <random>
+#include <cstdlib>
 
 using std::cout;
 using std::cin;
