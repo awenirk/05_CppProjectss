@@ -47,4 +47,7 @@ public:
 
     void setTool(int type, ToolsLevel tl);
     void addTool(int type, ToolsLevel tl);
+    
+    void EquipTool();
+    void UnequipTool();
 };

@@ -9,19 +9,27 @@ Game::Game()
 
 void Game::start() {
     bool isRuning = true;
+    /*
     RoundCout("| -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n", 5);
     RoundCout("| Welcome to my game, about solo leveling!\n", 20);
     RoundCout("|       (0 - ends game everywhere)\n", 15);
     RoundCout("|      So, can we start?    (<^*^>)\n", 15);
-
+    */
+    RoundCout("| -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n", 0);
+    RoundCout("| Welcome to my game, about solo leveling!\n", 0);
+    RoundCout("|       (0 - ends game everywhere)\n", 0);
+    RoundCout("|      So, can we start?    (<^*^>)\n", 0);
+        
     hero.addCoins(200);
-    hero.AddResources(WOOD, 25);
-    hero.AddResources(COBBLESTONR, 40);
-    hero.AddResources(COAL, 35);
-    hero.AddResources(COPPERE_ORE, 30);
-    hero.AddResources(IRON_ORE, 30);
-    hero.AddResources(GOLD_ORE, 30);
-    hero.AddResources(DIAMONDS, 15);
+    hero.AddResources(WOOD, 250);
+    hero.AddResources(PLANKS, 200);
+    hero.AddResources(COBBLESTONR, 400);
+    hero.AddResources(COAL, 350);
+    hero.AddResources(COPPERE_ORE, 300);
+    hero.AddResources(IRON_ORE, 300);
+    hero.AddResources(IRON_INGOT, 150);
+    hero.AddResources(GOLD_ORE, 300);
+    hero.AddResources(DIAMONDS, 150);
 
     while (isRuning) {
         if (!(startMenu())) break;
@@ -94,13 +102,15 @@ int Game::mainMenu() {
         cout << "| 3. Inventory\n";
         cout << "| 4. Resources\n";
         cout << "| 5. Crafts\n";
-        cout << "| 6. Back to main menu\n";
+        cout << "| 6. Equip tool/armor\n";
+        cout << "| 7. Unequip tool/armor\n";
+        cout << "| 8. Back to main menu\n";
         cout << "| Enter your choice: ";
         try {
             if (!(cin >> choice))
                 throw std::invalid_argument("Invalid input!");
-            if (choice != 0 and (choice < 1 or choice > 6))
-                throw std::out_of_range("Number must be between 1 and 6!");
+            if (choice != 0 and (choice < 1 or choice > 8))
+                throw std::out_of_range("Number must be between 1 and 8!");
         }
         catch (const exception& e) {
             cout << "Error! " << e.what() << '\n';
@@ -110,7 +120,7 @@ int Game::mainMenu() {
             cout << "| ";
             RoundCout(". . .", 500, 0, true);
         }
-    } while (choice != 0 and (choice < 1 or choice > 6));
+    } while (choice != 0 and (choice < 1 or choice > 8));
 
     Clear();
     switch (choice) {
@@ -120,7 +130,9 @@ int Game::mainMenu() {
     case 3: showInventory(); break;
     case 4: showResources(); break;
     case 5: crafting.craft(); return 1;
-    case 6: return 2;
+    case 6: equipmentMenu(); return 1;
+    case 7: unequipmentMenu(); return 1;
+    case 8: return 2;
     default: cout << "| Error!\n"; return 1;
     }
     cout << "| Press enter to continue...";
@@ -225,5 +237,14 @@ string Game::ShowCurLoc()const {
     case Game::SHOP  : return "Shop";
     default: return "Unknown location";
     }
+}
+#pragma endregion
+
+#pragma region Equip/Unequip
+void Game::equipmentMenu() {
+    hero.EquipTool();
+}
+void Game::unequipmentMenu() {
+    hero.UnequipTool();
 }
 #pragma endregion

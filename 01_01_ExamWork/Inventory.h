@@ -28,6 +28,7 @@ public:
 
     void SetTool(int t, ToolsLevel tl);
     void AddTool(int type, ToolsLevel tl);
-    bool EquipTool();
-    bool UnequipTool();
+    
+    void EquipTool();
+    void UnequipTool();
 };

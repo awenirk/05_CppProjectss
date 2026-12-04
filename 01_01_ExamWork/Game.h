@@ -32,4 +32,6 @@ public:
     void changeLoc(Location l);
     string ShowCurLoc()const;
 
+    void equipmentMenu();
+    void unequipmentMenu();
 };

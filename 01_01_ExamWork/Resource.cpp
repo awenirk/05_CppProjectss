@@ -1,17 +1,17 @@
 #include "Resource.h"
 
 void Resources::ShowResources() const {
-    cout << "Wood         : " << this->wood         << '\n';
-    cout << "Planks       : " << this->planks       << '\n';
-    cout << "Cobblestone  : " << this->cobblestone  << '\n';
-    cout << "Coal         : " << this->coal         << '\n';
-    cout << "Copper ore   : " << this->copper_ore   << '\n';
-    cout << "Copper ingot : " << this->copper_ingot << '\n';
-    cout << "Iron ore     : " << this->iron_ore     << '\n';
-    cout << "Iron ingot   : " << this->iron_ingot   << '\n';
-    cout << "Gold ore     : " << this->gold_ore     << '\n';
-    cout << "Gold ingot   : " << this->gold_ingot   << '\n';
-    cout << "Diamonds     : " << this->diamonds     << '\n';
+    cout << "| Wood         : " << this->wood         << '\n';
+    cout << "| Planks       : " << this->planks       << '\n';
+    cout << "| Cobblestone  : " << this->cobblestone  << '\n';
+    cout << "| Coal         : " << this->coal         << '\n';
+    cout << "| Copper ore   : " << this->copper_ore   << '\n';
+    cout << "| Copper ingot : " << this->copper_ingot << '\n';
+    cout << "| Iron ore     : " << this->iron_ore     << '\n';
+    cout << "| Iron ingot   : " << this->iron_ingot   << '\n';
+    cout << "| Gold ore     : " << this->gold_ore     << '\n';
+    cout << "| Gold ingot   : " << this->gold_ingot   << '\n';
+    cout << "| Diamonds     : " << this->diamonds     << '\n';
 }
 
 int Resources::getResource(ResourcesType res) const {

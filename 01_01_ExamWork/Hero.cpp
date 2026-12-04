@@ -102,3 +102,10 @@ void Hero::setTool(int type, ToolsLevel tl) {
 void Hero::addTool(int type, ToolsLevel tl) {
     inventory.AddTool(type, tl);
 }
+
+void Hero::EquipTool() {
+    inventory.EquipTool();
+}
+void Hero::UnequipTool() {
+    inventory.UnequipTool();
+}
