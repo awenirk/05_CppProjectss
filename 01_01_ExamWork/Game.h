@@ -1,14 +1,16 @@
 #pragma once
 #include "Hero.h"
-#include "Enemy.h"
-#include "Shop.h"
 #include "Crafting.h"
+#include "Shop.h"
+#include "Enemy.h"
+#include "Monster.h"
 
 class Game {
 private:
     enum Location { FOREST, MINE, CAVE, SHOP };
     Hero hero;
     Crafting crafting;
+    Shop shop;
     Location currentLocation;
     string File;
 

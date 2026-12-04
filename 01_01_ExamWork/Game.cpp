@@ -59,10 +59,10 @@ int Game::startMenu() {
         int choice = 0;
         do {
             RoundCout("| -=-=-=-=-=-=-=-=- Menu: -=-=-=-=-=-=-=-=-\n", 10, 0);
-            RoundCout("| 1. Start!              | :]\n", 15, 0);
-            RoundCout("| 2. Load save from file | :)\n", 15, 0);
-            RoundCout("| 3. Write save to file  | :)\n", 15, 0);
-            RoundCout("| 4. Close game          | :[\n", 15, 0);
+            RoundCout("| 1. Start!              | :]\n", 10, 0);
+            RoundCout("| 2. Load save from file | :)\n", 10, 0);
+            RoundCout("| 3. Write save to file  | :)\n", 10, 0);
+            RoundCout("| 4. Close game          | :[\n", 10, 0);
             RoundCout("| Enter your choice: ", 30, 0);
             try {
                 if (!(cin >> choice))
@@ -146,9 +146,9 @@ int Game::mainMenu() {
     case 8:
         switch (currentLocation) {
         case Game::FOREST: ChopWood(); return 1;
-            case Game::MINE: MineOre(); return 1;
-            case Game::CAVE: /*ExploreCave();*/ break;
-            case Game::SHOP: /*OpenShop();   */ break;
+        case Game::MINE: MineOre(); return 1;
+        case Game::CAVE: /*ExploreCave();*/ break;
+        case Game::SHOP: shop.Menu(hero); return 1;
         default: cout << "Error!\n"; return 1;
         }
     case 9: return 2;

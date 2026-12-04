@@ -1,14 +1,14 @@
 #pragma once
 #include "Resource.h"
+#include "Hero.h"
+
 
 // class for purchase some stuff
 // such as potions, and ...
 
 class Shop {
-    int usedCoins;
-
 public:
-
-    void BuyNewItem() {}
-    void SellItem() {}
+    void Menu(Hero& hero);
+    void BuyNewItem(Hero& hero);
+    void SellItem(Hero& hero);
 };
