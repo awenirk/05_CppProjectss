@@ -60,6 +60,30 @@ int Hero::attack() {
     }
     return 0;
 }
+void Hero::takeDamage(int dmg) {
+    int armorDefense = 0;
+
+    switch (inventory.getTool(4)) {
+    case TOOL_NONE: armorDefense = 0; break;
+    case WOODEN:    armorDefense = 1; break;
+    case STONE:     armorDefense = 1; break;
+    case COPPER:    armorDefense = 2; break;
+    case IRON:      armorDefense = 2; break;
+    case GOLD:      armorDefense = 3; break;
+    case DIAMOND:   armorDefense = 3; break;
+    default:        armorDefense = 0; break;
+    }
+
+    int damageTaken = dmg - armorDefense;
+
+    if (damageTaken < 1)
+        damageTaken = 1;
+
+    cout << "| Armor blocked "
+        << dmg - damageTaken << " damage!\n";
+
+    Unit::takeDamage(damageTaken);
+}
 
 #pragma region Xp metods
 bool Hero::addXpToHero(int xp) {

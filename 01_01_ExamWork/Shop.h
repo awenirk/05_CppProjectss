@@ -11,4 +11,5 @@ public:
     void Menu(Hero& hero);
     void BuyNewItem(Hero& hero);
     void SellItem(Hero& hero);
+    void BuyTool(Hero& hero);
 };

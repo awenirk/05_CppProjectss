@@ -9,6 +9,7 @@ void Shop::Menu(Hero& hero) {
         cout << "| Your coins: " << hero.getCoins() << '\n';
         cout << "| 1. Buy items\n";
         cout << "| 2. Sell resources\n";
+        cout << "| 3. Buy tools\n";
         cout << "| 0. Back\n";
         cout << "| Enter your choice: ";
 
@@ -25,6 +26,7 @@ void Shop::Menu(Hero& hero) {
         case 0: Clear(); return;
         case 1: BuyNewItem(hero); break;
         case 2: SellItem(hero); break;
+        case 3: BuyTool(hero); break;
         default: cout << "| Invalid choice!\n"; break;
         }
     }
@@ -189,7 +191,7 @@ void Shop::SellItem(Hero& hero) {
                 visibleCount++;
 
                 cout << "| " << visibleCount << ". "
-                    << names[i] << " x" << amount
+                    << left << setw(13) << names[i] << " x" << amount
                     << " | Price: " << prices[i] << " coins\n";
             }
         }
@@ -260,6 +262,107 @@ void Shop::SellItem(Hero& hero) {
             cout << "| Press enter to continue...";
             (void)_getch();
             Clear();
+        }
+    }
+}
+
+void Shop::BuyTool(Hero& hero) {
+    int toolType = -1;
+    ToolsLevel levels[] = {
+        WOODEN, STONE, COPPER, IRON, GOLD, DIAMOND
+    };
+    string levelNames[] = {
+        "Wooden", "Stone", "Copper",
+        "Iron", "Gold", "Diamond"
+    };
+    int prices[] = {
+        20, 50, 100, 200, 350, 600
+    };
+
+    while (true) {
+        system("cls");
+
+        cout << "| -=-=-=-=- Buy Tools -=-=-=-=-\n";
+        cout << "| Your coins: " << hero.getCoins() << '\n';
+        cout << "| 1. Sword\n";
+        cout << "| 2. Pickaxe\n";
+        cout << "| 3. Axe\n";
+        cout << "| 4. Armor\n";
+        cout << "| 0. Back\n";
+        cout << "| Enter your choice: ";
+
+        if (!(cin >> toolType)) {
+            cout << "| Invalid input!\n";
+            cin.clear();
+            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            continue;
+        }
+
+        if (toolType == 0)
+            return;
+
+        if (toolType < 1 || toolType > 4) {
+            cout << "| Invalid choice!\n";
+            system("pause");
+            continue;
+        }
+
+        int levelChoice = -1;
+
+        while (true) {
+            system("cls");
+
+            cout << "| -=-=-=-=- Select Tool Level -=-=-=-=-\n";
+            cout << "| Your coins: " << hero.getCoins() << '\n';
+
+            for (int i = 0; i < 6; i++) {
+                cout << "| " << i + 1 << ". " << left
+                    << setw(10) << levelNames[i]
+                    << " - " << prices[i] << " coins\n";
+            }
+
+            cout << "| 0. Back\n";
+            cout << "| Enter your choice: ";
+
+            if (!(cin >> levelChoice)) {
+                cout << "| Invalid input!\n";
+                cin.clear();
+                cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                system("pause");
+                continue;
+            }
+
+            if (levelChoice == 0)
+                break;
+
+            if (levelChoice < 1 || levelChoice > 6) {
+                cout << "| Invalid choice!\n";
+                system("pause");
+                continue;
+            }
+
+            int selected = levelChoice - 1;
+
+            if (!hero.spendCoins(prices[selected])) {
+                cout << "| Not enough coins!\n";
+                system("pause");
+                continue;
+            }
+
+            hero.addTool(toolType, levels[selected]);
+
+            cout << "| Successfully bought "
+                << levelNames[selected] << " ";
+
+            switch (toolType) {
+            case 1: cout << "sword!\n"; break;
+            case 2: cout << "pickaxe!\n"; break;
+            case 3: cout << "axe!\n"; break;
+            case 4: cout << "armor!\n"; break;
+            }
+
+            system("pause");
+            break;
         }
     }
 }

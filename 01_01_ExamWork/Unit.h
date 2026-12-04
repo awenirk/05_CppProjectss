@@ -40,7 +40,7 @@ public:
 
     virtual int attack() = 0;
 
-    void takeDamage(int dmg);
+    virtual void takeDamage(int dmg);
     void recoverHp(int recover);
 
     bool useStamina(int used);

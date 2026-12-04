@@ -31,6 +31,7 @@ public:
     void ShowHero()const;
     void ShowInv()const;
     int attack() override;
+    void takeDamage(int dmg) override;
 
     bool addXpToHero(int xp);
     bool addXpToFurnace(int xp);

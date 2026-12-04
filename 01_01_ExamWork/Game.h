@@ -46,4 +46,7 @@ public:
     void minesMenu();
     bool unlockMine(int level);
 
+    void ExploreCave();
+    void Fight(Enemy& enemy);
+
 };

@@ -147,7 +147,7 @@ int Game::mainMenu() {
         switch (currentLocation) {
         case Game::FOREST: ChopWood(); return 1;
         case Game::MINE: MineOre(); return 1;
-        case Game::CAVE: /*ExploreCave();*/ break;
+        case Game::CAVE: ExploreCave(); return 1;
         case Game::SHOP: shop.Menu(hero); return 1;
         default: cout << "Error!\n"; return 1;
         }
@@ -491,4 +491,163 @@ bool Game::unlockMine(int level) {
     return true;
 }
 
+void Game::ExploreCave() {
+    int choice = -1;
+
+    while (true) {
+        Clear();
+
+        cout << "| -=-=-=-=- Cave -=-=-=-=-\n";
+        cout << "| 1. Slime\n";
+        cout << "| 2. Goblin\n";
+        cout << "| 3. Cave Spider\n";
+        cout << "| 0. Leave cave\n";
+        cout << "| Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cout << "| Invalid input!\n";
+            cin.clear();
+            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
+        }
+
+        if (choice == 0) { Clear(); return; }
+
+        if (choice < 1 || choice > 3) {
+            cout << "| Invalid choice!\n";
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
+        }
+
+        Clear();
+
+        switch (choice) {
+        case 1: {
+            Enemy slime(
+                "Slime", 25, 25, 20, 20,
+                10, COBBLESTONR, 30
+            );
+            Fight(slime);
+            break;
+        }
+        case 2: {
+            Enemy goblin(
+                "Goblin", 40, 40, 30, 30,
+                20, COPPER_ORE, 35
+            );
+            Fight(goblin);
+            break;
+        }
+        case 3: {
+            Enemy spider(
+                "Cave Spider", 60, 60, 40, 40,
+                35, IRON_ORE, 25
+            );
+            Fight(spider);
+            break;
+        }
+        }
+
+        cout << "| Press Enter to continue...";
+        cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+        cin.get();
+    }
+}
+void Game::Fight(Enemy& enemy) {
+    int choice = -1;
+    cout << "| A wild " << enemy.getName()
+        << " appeared!\n";
+
+    while (hero.getAlive() && enemy.getAlive()) {
+        cout << "| -=-=-=-=- Battle -=-=-=-=-\n";
+
+        cout << "| Hero HP: "
+            << hero.getHp() << " | "
+            << hero.getMaxHp() << '\n';
+
+        cout << "| " << enemy.getName() << " HP: "
+            << enemy.getHp() << " | "
+            << enemy.getMaxHp() << '\n';
+
+        cout << "| 1. Attack\n";
+        cout << "| 2. Run away\n";
+        cout << "| Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cout << "| Invalid input!\n";
+            cin.clear();
+            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
+        }
+
+        if (choice == 2) {
+            Clear();
+            cout << "| You escaped from the battle!\n";
+            return;
+        }
+
+        if (choice != 1) {
+            cout << "| Invalid choice!\n";
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
+        }
+
+        int heroDamage = hero.attack();
+        enemy.takeDamage(heroDamage);
+
+        cout << "| You dealt " << heroDamage
+            << " damage!\n";
+        cout << "| Press enter to continue...";
+        (void)_getch();
+        Clear();
+
+        if (!enemy.getAlive()) {
+            cout << "| You defeated "
+                << enemy.getName() << "!\n";
+
+            int coins = enemy.dropCoins();
+            hero.addCoins(coins);
+
+            cout << "| You received "
+                << coins << " coins!\n";
+
+            if (enemy.getDropResource() != RES_NONE
+                && enemy.rollDrop()) {
+                hero.AddResources(enemy.getDropResource());
+                cout << "| Resource drop!\n";
+                cout << "| You received 1 resource!\n";
+            }
+
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
+            return;
+        }
+
+        int enemyDamage = enemy.attack();
+        hero.takeDamage(enemyDamage);
+
+        cout << "| " << enemy.getName()
+            << " dealt " << enemyDamage
+            << " damage!\n";
+        cout << "| Press enter to continue...";
+        (void)_getch();
+        Clear();
+        if (!hero.getAlive()) {
+            cout << "| You were defeated!\n";
+            cout << "| You recovered your health.\n";
+
+            hero.recoverHp(hero.getMaxHp());
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
+        }
+    }
+}
 #pragma endregion
