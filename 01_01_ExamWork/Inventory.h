@@ -29,6 +29,18 @@ public:
     void SetTool(int t, ToolsLevel tl);
     void AddTool(int type, ToolsLevel tl);
     
+    const vector<ToolsLevel>& getSwords() const;
+    const vector<ToolsLevel>& getPickaxes() const;
+    const vector<ToolsLevel>& getAxes() const;
+    const vector<ToolsLevel>& getArmors() const;
+    const vector<ItemsType>& getItems() const;
+
+    void setSwords(const vector<ToolsLevel>& list);
+    void setPickaxes(const vector<ToolsLevel>& list);
+    void setAxes(const vector<ToolsLevel>& list);
+    void setArmors(const vector<ToolsLevel>& list);
+    void setItems(const vector<ItemsType>& list);
+
     void EquipTool();
     void UnequipTool();
 };

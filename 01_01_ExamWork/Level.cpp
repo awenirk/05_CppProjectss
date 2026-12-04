@@ -10,6 +10,18 @@ int Level::getLevel() const {
     return level;
 }
 
+double Level::getExperience() const {
+    return experience;
+}
+double Level::getExpToNextLevel() const {
+    return expToNextLevel;
+}
+void Level::setLevel(int l, double e, double etnl) {
+    level = l;
+    experience = e;
+    expToNextLevel = etnl;
+}
+
 void Level::levelUp() {
     experience -= expToNextLevel;
     level++;

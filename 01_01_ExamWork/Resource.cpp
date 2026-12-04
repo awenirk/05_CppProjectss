@@ -31,6 +31,24 @@ int Resources::getResource(ResourcesType res) const {
     }
 }
 
+void Resources::setResource(ResourcesType res, int count) {
+    if (count < 0) return;
+    switch (res) {
+    case WOOD:         wood = count; break;
+    case PLANKS:       planks = count; break;
+    case COBBLESTONR:  cobblestone = count; break;
+    case COAL:         coal = count; break;
+    case COPPER_ORE:   copper_ore = count; break;
+    case COPPER_INGOT: copper_ingot = count; break;
+    case IRON_ORE:     iron_ore = count; break;
+    case IRON_INGOT:   iron_ingot = count; break;
+    case GOLD_ORE:     gold_ore = count; break;
+    case GOLD_INGOT:   gold_ingot = count; break;
+    case DIAMONDS:     diamonds = count; break;
+    default: break;
+    }
+}
+
 void Resources::addResource(ResourcesType res, int count) {
     if (count <= 0) return;
     switch (res) {

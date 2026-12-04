@@ -36,6 +36,7 @@ protected:
 public:
     void ShowResources()const;
     int getResource(ResourcesType res)const;
+    void setResource(ResourcesType res, int count);
     void addResource(ResourcesType res, int count = 1);
     bool useResource(ResourcesType res, int count = 1);
 

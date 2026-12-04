@@ -4,7 +4,7 @@
 #include "Shop.h"
 #include "Enemy.h"
 #include "Monster.h"
-
+#include <fstream>
 class Game {
 private:
     enum Location { FOREST, MINE, CAVE, SHOP };
@@ -25,7 +25,7 @@ public:
     int mainMenu();
     
     void ChoiceFile();
-    void SaveToFile() const;
+    void SaveToFile();
     void LoadFromFile();
 
     void showOnlyHero() const;

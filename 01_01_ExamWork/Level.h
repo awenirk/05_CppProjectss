@@ -15,6 +15,9 @@ public:
 
     void ShowLevel()const;
     int getLevel() const;
+    double getExperience() const;
+    double getExpToNextLevel() const;
+    void setLevel(int l, double e, double etnl);
     void levelUp();
     bool addExperience(int xp);
 

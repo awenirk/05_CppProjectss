@@ -102,6 +102,37 @@ void Inventory::AddTool(int type, ToolsLevel tl) {
     }
 }
 
+const vector<ToolsLevel>& Inventory::getSwords() const {
+    return Swords;
+}
+const vector<ToolsLevel>& Inventory::getPickaxes() const {
+    return Pickaxes;
+}
+const vector<ToolsLevel>& Inventory::getAxes() const {
+    return Axes;
+}
+const vector<ToolsLevel>& Inventory::getArmors() const {
+    return Armors;
+}
+const vector<ItemsType>& Inventory::getItems() const {
+    return Items;
+}
+void Inventory::setSwords(const vector<ToolsLevel>& list) {
+    Swords = list;
+}
+void Inventory::setPickaxes(const vector<ToolsLevel>& list) {
+    Pickaxes = list;
+}
+void Inventory::setAxes(const vector<ToolsLevel>& list) {
+    Axes = list;
+}
+void Inventory::setArmors(const vector<ToolsLevel>& list) {
+    Armors = list;
+}
+void Inventory::setItems(const vector<ItemsType>& list) {
+    Items = list;
+}
+
 void Inventory::EquipTool() {
     int EquipChoice1 = -1, EquipChoice2 = -1;
     cout << "| What do you want to equip?\n";

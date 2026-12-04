@@ -54,4 +54,12 @@ public:
     
     void EquipTool();
     void UnequipTool();
+
+
+    void SetResource(ResourcesType res, int count);
+
+    Inventory& getInventory();
+
+    Level& getHeroLevelData();
+    Level& getFurnaceLevelData();
 };

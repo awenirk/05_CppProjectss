@@ -152,3 +152,16 @@ void Hero::EquipTool() {
 void Hero::UnequipTool() {
     inventory.UnequipTool();
 }
+
+void Hero::SetResource(ResourcesType res, int count) {
+    resources.setResource(res, count);
+}
+Inventory& Hero::getInventory() {
+    return inventory;
+}
+Level& Hero::getHeroLevelData() {
+    return heroLevel;
+}
+Level& Hero::getFurnaceLevelData() {
+    return furnaceLevel;
+}

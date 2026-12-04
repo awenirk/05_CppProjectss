@@ -147,13 +147,265 @@ int Game::mainMenu() {
 
 #pragma region file methods
 void Game::ChoiceFile() {
-    cout << "| Choice file function in development.\n";
+    int choice = -1;
+
+    while (true) {
+        cout << "| -=-=-=-=- Save Slots -=-=-=-=-\n";
+        cout << "| 1. Slot 1\n";
+        cout << "| 2. Slot 2\n";
+        cout << "| 3. Slot 3\n";
+        cout << "| 0. Back\n";
+        cout << "| Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cout << "| Invalid input!\n";
+            cin.clear();
+            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            continue;
+        }
+
+        if (choice < 0 || choice > 3) {
+            cout << "| Invalid choice!\n";
+            continue;
+        }
+
+        break;
+    }
+
+    switch (choice) {
+    case 0: File = ""; break;
+    case 1: File = "save1.txt"; break;
+    case 2: File = "save2.txt"; break;
+    case 3: File = "save3.txt"; break;
+    }
 }
-void Game::SaveToFile() const {
-    cout << "| Save to file function in development.\n";
+void Game::SaveToFile() {
+    if (File.empty()) return;
+
+    std::ofstream out(File);
+
+    if (!out.is_open()) {
+        cout << "| Cannot open save file!\n";
+        return;
+    }
+
+    // Hero information
+    out << hero.getName() << '\n';
+    out << hero.getHp() << '\n';
+    out << hero.getMaxHp() << '\n';
+    out << hero.getStamina() << '\n';
+    out << hero.getMaxStamina() << '\n';
+    out << hero.getAlive() << '\n';
+    out << hero.getCoins() << '\n';
+
+    // Hero level
+    Level& heroLevel = hero.getHeroLevelData();
+
+    out << heroLevel.getLevel() << '\n';
+    out << heroLevel.getExperience() << '\n';
+    out << heroLevel.getExpToNextLevel() << '\n';
+
+    // Furnace level
+    Level& furnaceLevel = hero.getFurnaceLevelData();
+
+    out << furnaceLevel.getLevel() << '\n';
+    out << furnaceLevel.getExperience() << '\n';
+    out << furnaceLevel.getExpToNextLevel() << '\n';
+
+    // Resources
+    for (int i = WOOD; i <= DIAMONDS; i++) {
+        out << hero.GetResource((ResourcesType)i) << '\n';
+    }
+
+    // Equipped tools
+    Inventory& inv = hero.getInventory();
+
+    for (int i = 1; i <= 4; i++) {
+        out << inv.getTool(i) << '\n';
+    }
+
+    // Swords
+    out << inv.getSwords().size() << '\n';
+    for (int i = 0; i < inv.getSwords().size(); i++)
+        out << inv.getSwords()[i] << '\n';
+
+    // Pickaxes
+    out << inv.getPickaxes().size() << '\n';
+    for (int i = 0; i < inv.getPickaxes().size(); i++)
+        out << inv.getPickaxes()[i] << '\n';
+
+    // Axes
+    out << inv.getAxes().size() << '\n';
+    for (int i = 0; i < inv.getAxes().size(); i++)
+        out << inv.getAxes()[i] << '\n';
+
+    // Armors
+    out << inv.getArmors().size() << '\n';
+    for (int i = 0; i < inv.getArmors().size(); i++)
+        out << inv.getArmors()[i] << '\n';
+
+    // Items
+    out << inv.getItems().size() << '\n';
+    for (int i = 0; i < inv.getItems().size(); i++)
+        out << inv.getItems()[i] << '\n';
+
+    // Game progress
+    out << currentLocation << '\n';
+    out << currentMineLevel << '\n';
+    out << maxUnlockedMineLevel << '\n';
+
+    out.close();
+
+    cout << "| Game successfully saved!\n";
 }
 void Game::LoadFromFile() {
-    cout << "| Load from file function in development.\n";
+    if (File.empty()) return;
+
+    std::ifstream in(File);
+
+    if (!in.is_open()) {
+        cout << "| Save file does not exist!\n";
+        return;
+    }
+
+    string name;
+    int hp, maxHp, stamina, maxStamina;
+    bool alive;
+    int coins;
+
+    int heroLvl, furnaceLvl;
+    double heroExp, heroNextExp;
+    double furnaceExp, furnaceNextExp;
+
+    // Hero information
+    in >> name;
+    in >> hp >> maxHp;
+    in >> stamina >> maxStamina;
+    in >> alive >> coins;
+
+    // Levels
+    in >> heroLvl >> heroExp >> heroNextExp;
+    in >> furnaceLvl >> furnaceExp >> furnaceNextExp;
+
+    // Resources
+    int resources[11];
+
+    for (int i = 0; i < 11; i++)
+        in >> resources[i];
+
+    // Equipped tools
+    int equipped[4];
+
+    for (int i = 0; i < 4; i++)
+        in >> equipped[i];
+
+    // Swords
+    int count;
+    vector<ToolsLevel> swords;
+
+    in >> count;
+    for (int i = 0; i < count; i++) {
+        int tool;
+        in >> tool;
+        swords.push_back((ToolsLevel)tool);
+    }
+
+    // Pickaxes
+    vector<ToolsLevel> pickaxes;
+
+    in >> count;
+    for (int i = 0; i < count; i++) {
+        int tool;
+        in >> tool;
+        pickaxes.push_back((ToolsLevel)tool);
+    }
+
+    // Axes
+    vector<ToolsLevel> axes;
+
+    in >> count;
+    for (int i = 0; i < count; i++) {
+        int tool;
+        in >> tool;
+        axes.push_back((ToolsLevel)tool);
+    }
+
+    // Armors
+    vector<ToolsLevel> armors;
+
+    in >> count;
+    for (int i = 0; i < count; i++) {
+        int tool;
+        in >> tool;
+        armors.push_back((ToolsLevel)tool);
+    }
+
+    // Items
+    vector<ItemsType> items;
+
+    in >> count;
+    for (int i = 0; i < count; i++) {
+        int item;
+        in >> item;
+        items.push_back((ItemsType)item);
+    }
+
+    // Game progress
+    int location;
+    int mineLevel;
+    int maxMineLevel;
+
+    in >> location >> mineLevel >> maxMineLevel;
+
+    if (!in) {
+        cout << "| Save file is damaged!\n";
+        return;
+    }
+
+    in.close();
+
+    // Restore hero information
+    hero.setName(name);
+    hero.setHp(hp);
+    hero.setMaxHp(maxHp);
+    hero.setStamina(stamina);
+    hero.setMaxStamina(maxStamina);
+    hero.setAlive(alive);
+    hero.setCoins(coins);
+
+    // Restore levels
+    hero.getHeroLevelData().setLevel(
+        heroLvl, heroExp, heroNextExp
+    );
+
+    hero.getFurnaceLevelData().setLevel(
+        furnaceLvl, furnaceExp, furnaceNextExp
+    );
+
+    // Restore resources
+    for (int i = 0; i < 11; i++) {
+        hero.SetResource((ResourcesType)i, resources[i]);
+    }
+
+    // Restore inventory
+    Inventory& inv = hero.getInventory();
+
+    for (int i = 1; i <= 4; i++) {
+        inv.SetTool(i, (ToolsLevel)equipped[i - 1]);
+    }
+
+    inv.setSwords(swords);
+    inv.setPickaxes(pickaxes);
+    inv.setAxes(axes);
+    inv.setArmors(armors);
+    inv.setItems(items);
+
+    // Restore game progress
+    currentLocation = (Location)location;
+    currentMineLevel = mineLevel;
+    maxUnlockedMineLevel = maxMineLevel;
+
+    cout << "| Game successfully loaded!\n";
 }
 #pragma endregion
 
@@ -494,16 +746,19 @@ void Game::ExploreCave() {
             cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
             cout << "| Press enter to continue...";
             (void)_getch();
-            Clear();
+            continue;
         }
 
-        if (choice == 0) { Clear(); return; }
+        if (choice == 0) {
+            Clear();
+            return;
+        }
 
         if (choice < 1 || choice > 3) {
             cout << "| Invalid choice!\n";
             cout << "| Press enter to continue...";
             (void)_getch();
-            Clear();
+            continue;
         }
 
         Clear();
@@ -534,14 +789,11 @@ void Game::ExploreCave() {
             break;
         }
         }
-
-        cout << "| Press Enter to continue...";
-        cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
-        cin.get();
     }
 }
 void Game::Fight(Enemy& enemy) {
     int choice = -1;
+
     cout << "| A wild " << enemy.getName()
         << " appeared!\n";
 
@@ -567,12 +819,15 @@ void Game::Fight(Enemy& enemy) {
             cout << "| Press enter to continue...";
             (void)_getch();
             Clear();
-            return;
+            continue;
         }
 
         if (choice == 2) {
             Clear();
             cout << "| You escaped from the battle!\n";
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
             return;
         }
 
@@ -581,7 +836,7 @@ void Game::Fight(Enemy& enemy) {
             cout << "| Press enter to continue...";
             (void)_getch();
             Clear();
-            return;
+            continue;
         }
 
         int heroDamage = hero.attack();
@@ -589,6 +844,7 @@ void Game::Fight(Enemy& enemy) {
 
         cout << "| You dealt " << heroDamage
             << " damage!\n";
+
         cout << "| Press enter to continue...";
         (void)_getch();
         Clear();
@@ -596,7 +852,9 @@ void Game::Fight(Enemy& enemy) {
         if (!enemy.getAlive()) {
             cout << "| You defeated "
                 << enemy.getName() << "!\n";
+
             hero.addXpToHero(50);
+
             int coins = enemy.dropCoins();
             hero.addCoins(coins);
 
@@ -622,14 +880,18 @@ void Game::Fight(Enemy& enemy) {
         cout << "| " << enemy.getName()
             << " dealt " << enemyDamage
             << " damage!\n";
+
         cout << "| Press enter to continue...";
         (void)_getch();
         Clear();
+
         if (!hero.getAlive()) {
             cout << "| You were defeated!\n";
             cout << "| You recovered your health.\n";
+
             hero.recoverHp(hero.getMaxHp());
-			hero.setAlive(true);
+            hero.setAlive(true);
+
             cout << "| Press enter to continue...";
             (void)_getch();
             Clear();
