@@ -567,6 +567,7 @@ void Game::Fight(Enemy& enemy) {
             cout << "| Press enter to continue...";
             (void)_getch();
             Clear();
+            return;
         }
 
         if (choice == 2) {
@@ -580,6 +581,7 @@ void Game::Fight(Enemy& enemy) {
             cout << "| Press enter to continue...";
             (void)_getch();
             Clear();
+            return;
         }
 
         int heroDamage = hero.attack();
