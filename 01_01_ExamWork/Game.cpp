@@ -22,10 +22,10 @@ void Game::start() {
     hero.AddResources(WOOD, 250);
     hero.AddResources(PLANKS, 200);
     hero.AddResources(COBBLESTONR, 400);
-    hero.AddResources(COAL, 350);
+    hero.AddResources(COAL, 800);
     hero.AddResources(COPPER_ORE, 300);
     hero.AddResources(IRON_ORE, 300);
-    hero.AddResources(IRON_INGOT, 150);
+    // hero.AddResources(IRON_INGOT, 150);
     hero.AddResources(GOLD_ORE, 300);
     hero.AddResources(DIAMONDS, 150);
 
@@ -148,7 +148,7 @@ int Game::mainMenu() {
         case Game::FOREST: ChopWood(); return 1;
             case Game::MINE: MineOre(); return 1;
             case Game::CAVE: /*ExploreCave();*/ break;
-            case Game::SHOP: /*OpenShop();*/ break;
+            case Game::SHOP: /*OpenShop();   */ break;
         default: cout << "Error!\n"; return 1;
         }
     case 9: return 2;

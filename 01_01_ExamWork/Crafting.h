@@ -11,5 +11,4 @@ public:
     void craft();
     bool HasResource(ResourcesType type, int amount = 1);
     void smelt();
-    void craftTool();
 };

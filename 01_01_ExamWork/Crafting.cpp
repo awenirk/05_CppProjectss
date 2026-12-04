@@ -457,7 +457,7 @@ void Crafting::smelt() {
     } while (oreChoice != 0 && (oreChoice < 1 || oreChoice > 3));
     if (oreChoice == 0)
         return;
-
+    
     ResourcesType oreType;
     ResourcesType ingotType;
 
@@ -488,49 +488,42 @@ void Crafting::smelt() {
     default: return;
     }
 
-    if (!HasResource(oreType, oreAmount) or !HasResource(fuelType, 1)) {
+    if (!HasResource(oreType, oreAmount) || !HasResource(fuelType, 1)) {
         cout << "| Not enough resources!\n";
         return;
     }
 
+    Clear();
+    hero.addXpToFurnace(oreAmount * 10);
+    hero.addXpToHero(oreAmount * 15);
 
     int furnaceLevel = hero.getFurnaceLevel();
 
-    // Calculate bonus chances.
     int extraIngotChance = (furnaceLevel - 1) * 5;
     int fuelSavingChance = (furnaceLevel - 1) * 3;
 
-    // Set maximum chances.
     if (extraIngotChance > 25)
         extraIngotChance = 25;
 
     if (fuelSavingChance > 15)
         fuelSavingChance = 15;
 
-    // Generate random numbers.
-    int chance = rand() % 100 + 1;
-
-    // Check extra ingot chance.
     int extraIngots = 0;
 
-    if (chance(generator) <= extraIngotChance) {
+    if (rand() % 100 + 1 <= extraIngotChance)
         extraIngots = 1;
-    }
 
-    // Check fuel saving chance.
-    bool saveFuel = chance(generator) <= fuelSavingChance;
+    bool saveFuel = rand() % 100 + 1 <= fuelSavingChance;
 
-    // Consume resources.
     hero.UseResources(oreType, oreAmount);
-    if (!saveFuel) {
+
+    if (!saveFuel)
         hero.UseResources(fuelType, 1);
-    }
+
     int totalIngots = oreAmount + extraIngots;
 
     hero.AddResources(ingotType, totalIngots);
-    hero.addXpToFurnace(oreAmount * 10);
-    hero.addXpToHero(oreAmount * 15);
-
+    
     cout << "| Furnace level: " << furnaceLevel << '\n';
     cout << "| Extra ingot chance: " << extraIngotChance << "%\n";
     cout << "| Fuel saving chance: " << fuelSavingChance << "%\n";
@@ -539,12 +532,9 @@ void Crafting::smelt() {
 
     if (extraIngots > 0)
         cout << "| Bonus! You received an extra ingot!\n";
+
     if (saveFuel)
         cout << "| Bonus! You saved your fuel!\n";
     else
         cout << "| Fuel consumed.\n";
-}
-
-void Crafting::craftTool() {
-
 }
