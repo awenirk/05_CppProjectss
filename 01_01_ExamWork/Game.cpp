@@ -29,6 +29,11 @@ void Game::start() {
     hero.AddResources(GOLD_ORE, 300);
     hero.AddResources(DIAMONDS, 150);
 
+    hero.setTool(1, DIAMOND);
+    hero.setTool(2, DIAMOND);
+    hero.setTool(3, DIAMOND);
+    hero.setTool(4, DIAMOND);
+
     while (isRuning) {
         if (!(startMenu())) break;
 
@@ -141,7 +146,7 @@ int Game::mainMenu() {
     case 8:
         switch (currentLocation) {
         case Game::FOREST: ChopWood(); return 1;
-            // case Game::MINE: MineOre(); break;
+            case Game::MINE: MineOre(); break;
             // case Game::CAVE: ExploreCave(); break;
             // case Game::SHOP: OpenShop(); break;
         default: cout << "Error!\n"; return 1;
@@ -280,6 +285,63 @@ void Game::ChopWood() {
     }
     hero.AddResources(WOOD, woodAmount);
     cout << "| You collected " << woodAmount << " wood!\n";
+}
+void Game::MineOre() {
+    ToolsLevel tl = hero.getToolLevel(2);
+    cout << "| Your pickaxe is " << hero.ShowTool(tl) << "!\n";
+    ResourcesType resource = RES_NONE;
+    string resourceName;
+    int amount = 0;
+    switch (tl) {
+    case TOOL_NONE: {
+        cout << "| You need a pickaxe to mine!\n";
+        return;
+    }
+    case WOODEN: {
+        resource = COBBLESTONR;
+        resourceName = "Cobblestone";
+        amount = 2;
+        break;
+    }
+    case STONE: {
+        resource = COPPERE_ORE;
+        resourceName = "Copper Ore";
+        amount = 3;
+        break;
+    }
+    case COPPER: {
+        resource = IRON_ORE;
+        resourceName = "Iron Ore";
+        amount = 4;
+        break;
+    }
+    case IRON: {
+        resource = GOLD_ORE;
+        resourceName = "Gold Ore";
+        amount = 5;
+        break;
+    }
+    case GOLD: {
+        resource = DIAMONDS;
+        resourceName = "Diamonds";
+        amount = 6;
+        break;
+    }
+    case DIAMOND: {
+        resource = DIAMONDS;
+        resourceName = "Diamonds";
+        amount = 8;
+        break;
+    }
+    default: cout << "| Something went wrong!\n"; return;
+    }
+    hero.AddResources(resource, amount);
+    cout << "| You collected " << amount << " * "
+        << resourceName << "!\n";
+
+    cout << "| Press enter to continue...";
+    (void)_getch();
+    Clear();
 }
 
 #pragma endregion

@@ -36,5 +36,6 @@ public:
     void unequipmentMenu();
 
     void ChopWood();
+    void MineOre();
 
 };
