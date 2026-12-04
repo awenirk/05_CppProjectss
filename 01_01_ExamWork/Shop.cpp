@@ -280,7 +280,7 @@ void Shop::BuyTool(Hero& hero) {
     };
 
     while (true) {
-        system("cls");
+        Clear();;
 
         cout << "| -=-=-=-=- Buy Tools -=-=-=-=-\n";
         cout << "| Your coins: " << hero.getCoins() << '\n';
@@ -295,22 +295,24 @@ void Shop::BuyTool(Hero& hero) {
             cout << "| Invalid input!\n";
             cin.clear();
             cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
-            continue;
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
         }
 
-        if (toolType == 0)
-            return;
+        if (toolType == 0) { return; }
 
         if (toolType < 1 || toolType > 4) {
             cout << "| Invalid choice!\n";
-            system("pause");
-            continue;
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
         }
 
         int levelChoice = -1;
 
         while (true) {
-            system("cls");
+            Clear();;
 
             cout << "| -=-=-=-=- Select Tool Level -=-=-=-=-\n";
             cout << "| Your coins: " << hero.getCoins() << '\n';
@@ -328,8 +330,9 @@ void Shop::BuyTool(Hero& hero) {
                 cout << "| Invalid input!\n";
                 cin.clear();
                 cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
-                system("pause");
-                continue;
+                cout << "| Press enter to continue...";
+                (void)_getch();
+                Clear();
             }
 
             if (levelChoice == 0)
@@ -337,16 +340,18 @@ void Shop::BuyTool(Hero& hero) {
 
             if (levelChoice < 1 || levelChoice > 6) {
                 cout << "| Invalid choice!\n";
-                system("pause");
-                continue;
+                cout << "| Press enter to continue...";
+                (void)_getch();
+                Clear();
             }
 
             int selected = levelChoice - 1;
 
             if (!hero.spendCoins(prices[selected])) {
                 cout << "| Not enough coins!\n";
-                system("pause");
-                continue;
+                cout << "| Press enter to continue...";
+                (void)_getch();
+                Clear();
             }
 
             hero.addTool(toolType, levels[selected]);
@@ -361,7 +366,9 @@ void Shop::BuyTool(Hero& hero) {
             case 4: cout << "armor!\n"; break;
             }
 
-            system("pause");
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
             break;
         }
     }

@@ -17,22 +17,6 @@ void Game::start() {
     RoundCout("| Welcome to my game, about solo leveling!\n", 0);
     RoundCout("|       (0 - ends game everywhere)\n", 0);
     RoundCout("|      So, can we start?    (<^*^>)\n", 0);
-        
-    hero.addCoins(200);
-    hero.AddResources(WOOD, 250);
-    hero.AddResources(PLANKS, 200);
-    hero.AddResources(COBBLESTONR, 400);
-    hero.AddResources(COAL, 800);
-    hero.AddResources(COPPER_ORE, 300);
-    hero.AddResources(IRON_ORE, 300);
-    // hero.AddResources(IRON_INGOT, 150);
-    hero.AddResources(GOLD_ORE, 300);
-    hero.AddResources(DIAMONDS, 150);
-
-    hero.setTool(1, DIAMOND);
-    hero.setTool(2, DIAMOND);
-    hero.setTool(3, DIAMOND);
-    hero.setTool(4, DIAMOND);
 
     while (isRuning) {
         if (!(startMenu())) break;
@@ -610,7 +594,7 @@ void Game::Fight(Enemy& enemy) {
         if (!enemy.getAlive()) {
             cout << "| You defeated "
                 << enemy.getName() << "!\n";
-
+            hero.addXpToHero(50);
             int coins = enemy.dropCoins();
             hero.addCoins(coins);
 
@@ -642,8 +626,8 @@ void Game::Fight(Enemy& enemy) {
         if (!hero.getAlive()) {
             cout << "| You were defeated!\n";
             cout << "| You recovered your health.\n";
-
             hero.recoverHp(hero.getMaxHp());
+			hero.setAlive(true);
             cout << "| Press enter to continue...";
             (void)_getch();
             Clear();
