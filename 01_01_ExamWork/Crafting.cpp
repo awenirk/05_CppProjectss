@@ -1,5 +1,4 @@
 #include "Crafting.h"
-#include <random>
 
 Crafting::Crafting(Hero& h) : hero(h) {}
 
@@ -509,8 +508,7 @@ void Crafting::smelt() {
         fuelSavingChance = 15;
 
     // Generate random numbers.
-    static std::mt19937 generator(std::random_device{}());
-    std::uniform_int_distribution<int> chance(1, 100);
+    int chance = rand() % 100 + 1;
 
     // Check extra ingot chance.
     int extraIngots = 0;

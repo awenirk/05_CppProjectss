@@ -146,9 +146,9 @@ int Game::mainMenu() {
     case 8:
         switch (currentLocation) {
         case Game::FOREST: ChopWood(); return 1;
-            case Game::MINE: MineOre(); break;
-            // case Game::CAVE: ExploreCave(); break;
-            // case Game::SHOP: OpenShop(); break;
+            case Game::MINE: MineOre(); return 1;
+            case Game::CAVE: /*ExploreCave();*/ break;
+            case Game::SHOP: /*OpenShop();*/ break;
         default: cout << "Error!\n"; return 1;
         }
     case 9: return 2;
@@ -229,8 +229,10 @@ int Game::locationsMenu() {
     case 0: cout << "| Thanks for playing!\n"; return 0;
     case 1: changeLoc(FOREST);
         cout << "| Current location is: " << ShowCurLoc() << '\n'; break;
-    case 2: changeLoc(MINE);
-        cout << "| Current location is: " << ShowCurLoc() << '\n'; break;
+    case 2:  changeLoc(MINE);
+        cout << "| Current location is: " << ShowCurLoc() << '\n';
+        minesMenu();
+        break;
     case 3: changeLoc(CAVE);
         cout << "| Current location is: " << ShowCurLoc() << '\n'; break;
     case 4: changeLoc(SHOP);
@@ -346,6 +348,123 @@ void Game::MineOre() {
     cout << "| Press enter to continue...";
     (void)_getch();
     Clear();
+}
+
+void Game::minesMenu() {
+    int choice = 0;
+
+    while (true) {
+        cout << "| -=-=-=-=-=-=-=- Mines: -=-=-=-=-=-=-=-\n";
+        for (int i = 1; i <= 5; i++) {
+            cout << "| " << i << ". Mine " << i;
+
+            if (i <= maxUnlockedMineLevel)
+                cout << " (Unlocked)";
+            else if (i == maxUnlockedMineLevel + 1)
+                cout << " (Unlock available)";
+            else { cout << " (Locked)"; }
+            cout << '\n';
+        }
+        cout << "| 0. Back\n";
+        cout << "| Enter your choice: ";
+
+        try {
+            if (!(cin >> choice))
+                throw std::invalid_argument("Invalid input!");
+            if (choice != 0 and (choice < 1 or choice > 5))
+                throw std::out_of_range("Number must be between 1 and 5!");
+        }
+        catch (const exception& e) {
+            cout << "| Error! " << e.what() << '\n';
+            cin.clear();
+            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
+            continue;
+        }
+
+        Clear();
+
+        if (choice == 0)
+            return;
+
+        if (choice <= maxUnlockedMineLevel) {
+            currentMineLevel = choice;
+            cout << "| You entered Mine " << currentMineLevel << "!\n";
+            return;
+        }
+        if (choice == maxUnlockedMineLevel + 1) {
+            if (unlockMine(choice)) {
+                maxUnlockedMineLevel = choice;
+                currentMineLevel = choice;
+
+                cout << "| Mine " << choice << " unlocked!\n";
+                cout << "| You entered Mine " << currentMineLevel << "!\n";
+                return;
+            }
+        }
+        else {
+            cout << "| You must unlock the previous mine first!\n";
+        }
+
+        cout << "| Press enter to continue...";
+        (void)_getch();
+        Clear();
+    }
+}
+bool Game::unlockMine(int level) {
+    ResourcesType resource = RES_NONE;
+    int requiredAmount = 0;
+    string resourceName;
+
+    switch (level) {
+    case 2: {
+        resource = COPPER_ORE;
+        requiredAmount = 30;
+        resourceName = "Copper Ore";
+        break;
+    }
+    case 3: {
+        resource = IRON_ORE;
+        requiredAmount = 40;
+        resourceName = "Iron Ore";
+        break;
+    }
+    case 4: {
+        resource = GOLD_ORE;
+        requiredAmount = 50;
+        resourceName = "Gold Ore";
+        break;
+    }
+    case 5: {
+        resource = DIAMONDS;
+        requiredAmount = 25;
+        resourceName = "Diamonds";
+        break;
+    }
+    default:
+        cout << "| Invalid mine level!\n";
+        return false;
+    }
+
+    int currentAmount = hero.GetResource(resource);
+
+    cout << "| Unlocking Mine " << level << " requires:\n";
+    cout << "| " << requiredAmount << " " << resourceName << '\n';
+    cout << "| You have: " << currentAmount << '\n';
+
+    if (currentAmount < requiredAmount) {
+        cout << "| You don't have enough resources!\n";
+        return false;
+    }
+
+    hero.UseResources(resource, requiredAmount);
+
+    cout << "| Resources consumed: " << requiredAmount
+        << " " << resourceName << '\n';
+
+    return true;
 }
 
 #pragma endregion

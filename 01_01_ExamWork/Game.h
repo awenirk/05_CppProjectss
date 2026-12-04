@@ -11,6 +11,9 @@ private:
     Crafting crafting;
     Location currentLocation;
     string File;
+
+    int currentMineLevel = 1;
+    int maxUnlockedMineLevel = 1;
 public:
     Game();
 
@@ -37,5 +40,8 @@ public:
 
     void ChopWood();
     void MineOre();
+
+    void minesMenu();
+    bool unlockMine(int level);
 
 };

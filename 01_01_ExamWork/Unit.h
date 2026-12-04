@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <limits>
 #include <vector>
+#include <random>
 
 using std::cout;
 using std::cin;
