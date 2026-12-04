@@ -20,7 +20,7 @@ int Resources::getResource(ResourcesType res) const {
     case PLANKS       : return planks;       break;
     case COBBLESTONR  : return cobblestone;  break;
     case COAL         : return coal;         break;
-    case COPPERE_ORE  : return copper_ore;   break;
+    case COPPER_ORE  : return copper_ore;   break;
     case COPPER_INGOT : return copper_ingot; break;
     case IRON_ORE     : return iron_ore;     break;
     case IRON_INGOT   : return iron_ingot;   break;
@@ -38,7 +38,7 @@ void Resources::addResource(ResourcesType res, int count) {
     case PLANKS       : this->planks       += count; break;
     case COBBLESTONR  : this->cobblestone  += count; break;
     case COAL         : this->coal         += count; break;
-    case COPPERE_ORE  : this->copper_ore   += count; break;
+    case COPPER_ORE  : this->copper_ore   += count; break;
     case COPPER_INGOT : this->copper_ingot += count; break;
     case IRON_ORE     : this->iron_ore     += count; break;
     case IRON_INGOT   : this->iron_ingot   += count; break;
@@ -56,7 +56,7 @@ bool Resources::useResource(ResourcesType res, int count) {
     case PLANKS       : if (this->planks       >= count) { this->planks       -= count; return true; } return false;
     case COBBLESTONR  : if (this->cobblestone  >= count) { this->cobblestone  -= count; return true; } return false;
     case COAL         : if (this->coal         >= count) { this->coal         -= count; return true; } return false;
-    case COPPERE_ORE  : if (this->copper_ore   >= count) { this->copper_ore   -= count; return true; } return false;
+    case COPPER_ORE  : if (this->copper_ore   >= count) { this->copper_ore   -= count; return true; } return false;
     case COPPER_INGOT : if (this->copper_ingot >= count) { this->copper_ingot -= count; return true; } return false;
     case IRON_ORE     : if (this->iron_ore     >= count) { this->iron_ore     -= count; return true; } return false;
     case IRON_INGOT   : if (this->iron_ingot   >= count) { this->iron_ingot   -= count; return true; } return false;

@@ -5,12 +5,14 @@ Crafting::Crafting(Hero& h) : hero(h) {}
 void Crafting::craft() {
     int craftChoice1 = -1, CraftChoice2 = -1;
     cout << "| -=-=-=- You can craft: -=-=-=-\n";
-    cout << "| 1.  4 planks           <- 1 wood\n";
+    cout << "| 1.  4 planks        <- 1 wood\n";
     cout << "| -=-=-=-=-=-=-=-=-=-=-=-\n";
     cout << "| 2.  Swords\n";
     cout << "| 3.  Pickaxes\n";
     cout << "| 4.  Axes\n";
     cout << "| 5.  Armors\n";
+    cout << "| -=-=-=-=-=-=-=-=-=-=-=-\n";
+    cout << "| 6. Smell ores\n";
     cout << "| -=-=-=-=-=-=-=-=-=-=-=-\n";
     cout << "| 0.  Back\n";
 
@@ -19,8 +21,8 @@ void Crafting::craft() {
         try {
             if (!(cin >> craftChoice1))
                 throw std::invalid_argument("Invalid input!");
-            if (craftChoice1 != 0 and (craftChoice1 < 1 or craftChoice1 > 5))
-                throw std::out_of_range("Number must be between 1 and 5!");
+            if (craftChoice1 != 0 and (craftChoice1 < 1 or craftChoice1 > 6))
+                throw std::out_of_range("Number must be between 1 and 6!");
         }
         catch (const exception& e) {
             cout << "| Error! " << e.what() << '\n';
@@ -30,14 +32,12 @@ void Crafting::craft() {
             cout << "| ";
             RoundCout(". . .", 500, 0);
         }
-    } while (craftChoice1 != 0 and (craftChoice1 < 1 or craftChoice1 > 5));
+    } while (craftChoice1 != 0 and (craftChoice1 < 1 or craftChoice1 > 6));
 
-#pragma region Switchs
     Clear();
     switch (craftChoice1) {
     case 0: return;
-    case 1:
-#pragma region case 1
+    case 1: {
         if (HasResource(WOOD, 1)) {
             hero.UseResources(WOOD);
             hero.AddResources(PLANKS, 4);
@@ -45,9 +45,8 @@ void Crafting::craft() {
             cout << "| Crafted 4 planks!\n";
         }
         else { cout << "| Not enough resources!\n"; } return;
-#pragma endregion
-    case 2:
-#pragma region case 2
+    }
+    case 2: {
         cout << "| -=-=-=-=-=-=-  Swords:  -=-=-=-=-=-\n";
         cout << "| 1. Wooden sword          <- 2 planks, 2 wood\n";
         cout << "| 2. Stone sword           <- 2 planks, 3 cobblestone\n";
@@ -132,9 +131,8 @@ void Crafting::craft() {
         default: break;
         }
         break;
-#pragma endregion
-    case 3:
-#pragma region case 3
+    }
+    case 3: {
         cout << "| -=-=-=-=-=-=-  Pickaxes:  -=-=-=-=-=-\n";
         cout << "| 1. Wooden pickaxe     <- 2 planks, 3 wood\n";
         cout << "| 2. Stone pickaxe      <- 2 planks, 5 cobblestone\n";
@@ -219,9 +217,8 @@ void Crafting::craft() {
         default: break;
         }
         break;
-#pragma endregion
-    case 4:
-#pragma region case 4
+    }
+    case 4: {
         cout << "| -=-=-=-=-=-=-=-  Axes:  -=-=-=-=-=-=-\n";
         cout << "| 1. Wooden axe         <- 3 planks, 3 wood\n";
         cout << "| 2. Stone axe          <- 3 planks, 5 cobblestone\n";
@@ -306,9 +303,8 @@ void Crafting::craft() {
         default: break;
         }
         break;
-#pragma endregion
-    case 5:
-#pragma region case 5
+    }
+    case 5: {
         cout << "| -=-=-=-=-=-=-=-  Armors:  -=-=-=-=-=-=-\n";
         cout << "| 1. Wooden armor       <- 5 planks, 10 wood\n";
         cout << "| 2. Stone armor        <- 5 planks, 10 cobblestone\n";
@@ -393,10 +389,10 @@ void Crafting::craft() {
         default: break;
         }
         break;
-#pragma endregion
+    }
+    case 6: { smelt(); break; }
     default: break;
     }
-#pragma endregion
 
     cout << "| Press enter to continue...";
     (void)_getch();
@@ -408,7 +404,105 @@ bool Crafting::HasResource(ResourcesType type, int amount) {
 }
 
 void Crafting::smelt() {
+    int fuelChoice = -1;
+    int oreChoice = -1;
 
+    cout << "| -=-=-=-=-=- Smelting: -=-=-=-=-=-\n";
+    cout << "| 1. 1 Ore + 1 Wood\n";
+    cout << "| 2. 1 Ore + 1 Plank\n";
+    cout << "| 3. 4 Ores + 1 Coal\n";
+    cout << "| 0. Back\n";
+
+    do {
+        cout << "| Enter your choice: ";
+        try {
+            if (!(cin >> fuelChoice))
+                throw std::invalid_argument("Invalid input!");
+
+            if (fuelChoice != 0 && (fuelChoice < 1 || fuelChoice > 3))
+                throw std::out_of_range("Number must be between 1 and 3!");
+        }
+        catch (const exception& e) {
+            cout << "| Error! " << e.what() << '\n';
+            cin.clear();
+            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            fuelChoice = -1;
+        }
+    } while (fuelChoice != 0 && (fuelChoice < 1 || fuelChoice > 3));
+    if (fuelChoice == 0)
+        return;
+
+    Clear();
+    cout << "| -=-=-=-=-=- Choose ore: -=-=-=-=-=-\n";
+    cout << "| 1. Copper Ore\n";
+    cout << "| 2. Iron Ore\n";
+    cout << "| 3. Gold Ore\n";
+    cout << "| 0. Back\n";
+
+    do {
+        cout << "| Enter your choice: ";
+        try {
+            if (!(cin >> oreChoice))
+                throw std::invalid_argument("Invalid input!");
+
+            if (oreChoice != 0 && (oreChoice < 1 || oreChoice > 3))
+                throw std::out_of_range("Number must be between 1 and 3!");
+        }
+        catch (const exception& e) {
+            cout << "| Error! " << e.what() << '\n';
+            cin.clear();
+            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            oreChoice = -1;
+        }
+    } while (oreChoice != 0 && (oreChoice < 1 || oreChoice > 3));
+    if (oreChoice == 0)
+        return;
+
+    ResourcesType oreType;
+    ResourcesType ingotType;
+
+    switch (oreChoice) {
+    case 1:
+        oreType = COPPER_ORE;
+        ingotType = COPPER_INGOT;
+        break;
+    case 2:
+        oreType = IRON_ORE;
+        ingotType = IRON_INGOT;
+        break;
+    case 3:
+        oreType = GOLD_ORE;
+        ingotType = GOLD_INGOT;
+        break;
+    default:
+        return;
+    }
+
+    int oreAmount = (fuelChoice == 3) ? 4 : 1;
+    ResourcesType fuelType;
+
+    switch (fuelChoice) {
+    case 1: fuelType = WOOD; break;
+    case 2: fuelType = PLANKS; break;
+    case 3: fuelType = COAL; break;
+    default: return;
+    }
+
+    if (!HasResource(oreType, oreAmount) or !HasResource(fuelType, 1)) {
+        cout << "| Not enough resources!\n";
+        return;
+    }
+
+    hero.UseResources(oreType, oreAmount);
+    hero.UseResources(fuelType, 1);
+    hero.AddResources(ingotType, oreAmount);
+    hero.addXpToFurnace(oreAmount * 10);
+    hero.addXpToHero(oreAmount * 15);
+
+    cout << "| Successfully smelted " << oreAmount << " ingot(s)!\n";
+    cout << "| Press enter to continue...";
+    (void)_getch();
+    Clear();
 }
 
 void Crafting::craftTool() {

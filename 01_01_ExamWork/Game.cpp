@@ -23,7 +23,7 @@ void Game::start() {
     hero.AddResources(PLANKS, 200);
     hero.AddResources(COBBLESTONR, 400);
     hero.AddResources(COAL, 350);
-    hero.AddResources(COPPERE_ORE, 300);
+    hero.AddResources(COPPER_ORE, 300);
     hero.AddResources(IRON_ORE, 300);
     hero.AddResources(IRON_INGOT, 150);
     hero.AddResources(GOLD_ORE, 300);
@@ -285,6 +285,10 @@ void Game::ChopWood() {
     }
     hero.AddResources(WOOD, woodAmount);
     cout << "| You collected " << woodAmount << " wood!\n";
+
+    cout << "| Press enter to continue...";
+    (void)_getch();
+    Clear();
 }
 void Game::MineOre() {
     ToolsLevel tl = hero.getToolLevel(2);
@@ -304,7 +308,7 @@ void Game::MineOre() {
         break;
     }
     case STONE: {
-        resource = COPPERE_ORE;
+        resource = COPPER_ORE;
         resourceName = "Copper Ore";
         amount = 3;
         break;
@@ -312,25 +316,25 @@ void Game::MineOre() {
     case COPPER: {
         resource = IRON_ORE;
         resourceName = "Iron Ore";
-        amount = 4;
+        amount = 5;
         break;
     }
     case IRON: {
         resource = GOLD_ORE;
         resourceName = "Gold Ore";
-        amount = 5;
+        amount = 7;
         break;
     }
     case GOLD: {
         resource = DIAMONDS;
         resourceName = "Diamonds";
-        amount = 6;
+        amount = 9;
         break;
     }
     case DIAMOND: {
         resource = DIAMONDS;
         resourceName = "Diamonds";
-        amount = 8;
+        amount = 10;
         break;
     }
     default: cout << "| Something went wrong!\n"; return;
