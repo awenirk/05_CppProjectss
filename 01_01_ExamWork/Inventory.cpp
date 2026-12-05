@@ -162,12 +162,19 @@ void Inventory::EquipTool() {
     switch (EquipChoice1) {
     case 0: Clear(); return;
     case 1: {
-        if (Swords.empty()) { cout << "| Empty\n"; break; }
+        if (Swords.empty()) {
+            Clear();
+            cout << "| No swords found in inventory\n";
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
+            break;
+        }
         else {
-            cout << "| 0. exit.\n";
             for (int i = 0; i < Swords.size(); i++) {
                 cout << "| " << i + 1 << ". " << ShowTool(Swords[i]) << " sword\n";
             }
+            cout << "| 0. exit.\n";
         }
         size_t size = Swords.size();
         do {
@@ -197,15 +204,24 @@ void Inventory::EquipTool() {
             Clear();
             cout << "| Successfully equipped "
                 << ShowTool(selectedSword) << " sword!\n";
-            cout << "| Press Enter to continue...";
             cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
             cin.get();
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
         }
         else { cout << "| Invalid choice!\n"; }
         break;
     }
     case 2: {
-        if (Pickaxes.empty()) { cout << "| Empty\n"; break; }
+        if (Pickaxes.empty()) {
+            Clear();
+            cout << "| No pickaxes found in inventory\n";
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
+            break;
+        }
         else {
             cout << "| 0. exit.\n";
             for (int i = 0; i < Pickaxes.size(); i++) {
@@ -248,7 +264,14 @@ void Inventory::EquipTool() {
         break;
     }
     case 3: {
-        if (Axes.empty()) { cout << "| Empty\n"; break; }
+        if (Axes.empty()) {
+            Clear();
+            cout << "| No axes found in inventory\n";
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
+            break;
+        }
         else {
             cout << "| 0. exit.\n";
             for (int i = 0; i < Axes.size(); i++) {
@@ -291,7 +314,14 @@ void Inventory::EquipTool() {
         break;
     }
     case 4: {
-        if (Armors.empty()) { cout << "| Empty\n"; break; }
+        if (Armors.empty()) {
+            Clear();
+            cout << "| No armor found in inventory\n";
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
+            break;
+        }
         else {
             cout << "| 0. exit.\n";
             for (int i = 0; i < Armors.size(); i++) {
@@ -335,10 +365,6 @@ void Inventory::EquipTool() {
     }
     default: break;
     }
-
-    cout << "| Press enter to continue...";
-    (void)_getch();
-    Clear();
 }
 void Inventory::UnequipTool() {
     int choice = -1;
@@ -371,7 +397,11 @@ void Inventory::UnequipTool() {
     case 0: Clear(); return;
     case 1: {
         if (EquipedSword == TOOL_NONE) {
+            Clear();
             cout << "| Sword slot is empty!\n";
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
             break;
         }
         ToolsLevel removedSword = EquipedSword;
@@ -380,11 +410,18 @@ void Inventory::UnequipTool() {
         Clear();
         cout << "| Successfully unequipped "
             << ShowTool(removedSword) << " sword!\n";
+        cout << "| Press enter to continue...";
+        (void)_getch();
+        Clear();
         break;
     }
     case 2: {
         if (EquipedPickaxe == TOOL_NONE) {
+            Clear();
             cout << "| Pickaxe slot is empty!\n";
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
             break;
         }
         ToolsLevel removedPickaxe = EquipedPickaxe;
@@ -393,11 +430,18 @@ void Inventory::UnequipTool() {
         Clear();
         cout << "| Successfully unequipped "
             << ShowTool(removedPickaxe) << " pickaxe!\n";
+        cout << "| Press enter to continue...";
+        (void)_getch();
+        Clear();
         break;
     }
     case 3: {
         if (EquipedAxe == TOOL_NONE) {
+            Clear();
             cout << "| Axe slot is empty!\n";
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
             break;
         }
         ToolsLevel removedAxe = EquipedAxe;
@@ -406,11 +450,18 @@ void Inventory::UnequipTool() {
         Clear();
         cout << "| Successfully unequipped "
             << ShowTool(removedAxe) << " axe!\n";
+        cout << "| Press enter to continue...";
+        (void)_getch();
+        Clear();
         break;
     }
     case 4: {
         if (EquipedArmor == TOOL_NONE) {
+            Clear();
             cout << "| Armor slot is empty!\n";
+            cout << "| Press enter to continue...";
+            (void)_getch();
+            Clear();
             break;
         }
         ToolsLevel removedArmor = EquipedArmor;
@@ -419,12 +470,11 @@ void Inventory::UnequipTool() {
         Clear();
         cout << "| Successfully unequipped "
             << ShowTool(removedArmor) << " armor!\n";
+        cout << "| Press enter to continue...";
+        (void)_getch();
+        Clear();
         break;
     }
     default: break;
     }
-
-    cout << "| Press Enter to continue...";
-    cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
-    cin.get();
 }

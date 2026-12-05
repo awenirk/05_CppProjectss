@@ -20,7 +20,7 @@ using std::exception;
 using std::vector;
 
 void Clear();
-void RoundCout(const string& text, int s = 50, int t = 150, bool c = false);
+void RoundCout(const string& text, int s = 50, int t = 0, bool c = false);
 
 class Unit {
 protected:

@@ -2,7 +2,6 @@
 
 void Clear() { system("cls"); }
 void RoundCout(const string& text, int s, int t, bool c) {
-    // Tomato recommends (Visual assist) plugin for Visual Studio
     for (char i : text) {
         cout << i;
         Sleep(s);

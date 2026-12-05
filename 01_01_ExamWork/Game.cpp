@@ -7,16 +7,13 @@ Game::Game()
 
 void Game::start() {
     bool isRuning = true;
-    /*
-    RoundCout("| -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n", 5);
-    RoundCout("| Welcome to my game, about solo leveling!\n", 20);
-    RoundCout("|       (0 - ends game everywhere)\n", 15);
-    RoundCout("|      So, can we start?    (<^*^>)\n", 15);
-    */
-    RoundCout("| -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n", 0);
-    RoundCout("| Welcome to my game, about solo leveling!\n", 0);
-    RoundCout("|       (0 - ends game everywhere)\n", 0);
-    RoundCout("|      So, can we start?    (<^*^>)\n", 0);
+    RoundCout("| -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- |\n", 2);
+    RoundCout("| Welcome to my game, about solo leveling!  |\n", 5);
+    RoundCout("|       (0 - ends game everywhere)          |\n", 5);
+    RoundCout("|      So, can we start?    (<^*^>)         |\n", 5);
+    RoundCout("| -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- |\n", 2);
+    RoundCout("        Press enter to continue...", 5);
+    (void)_getch(); Clear();
 
     while (isRuning) {
         if (!(startMenu())) break;
@@ -34,7 +31,7 @@ void Game::start() {
         }
     }
 
-    RoundCout("| Bye bye!\n", 50, 0);
+    RoundCout("| Bye bye!\n", 5);
 }
 
 #pragma region Menus
@@ -42,43 +39,74 @@ int Game::startMenu() {
     while (true) {
         int choice = 0;
         do {
-            RoundCout("| -=-=-=-=-=-=-=-=- Menu: -=-=-=-=-=-=-=-=-\n", 10, 0);
-            RoundCout("| 1. Start!              | :]\n", 10, 0);
-            RoundCout("| 2. Load save from file | :)\n", 10, 0);
-            RoundCout("| 3. Write save to file  | :)\n", 10, 0);
-            RoundCout("| 4. Close game          | :[\n", 10, 0);
-            RoundCout("| Enter your choice: ", 30, 0);
+            RoundCout("| -=-=-=-=-=-=-=-   Menu:   -=-=-=-=-=-=-=- |\n", 2);
+            RoundCout("| 1. Start!                                 |\n", 5);
+            RoundCout("| 2. Load save from file                    |\n", 5);
+            RoundCout("| 3. Write save to file                     |\n", 5);
+            RoundCout("| 4. Close game                             |\n", 5);
+            RoundCout("| -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- |\n", 2);
+            RoundCout("| Enter your choice: ", 5);
             try {
                 if (!(cin >> choice))
-                    throw std::invalid_argument("Invalid input!");
+                    throw std::invalid_argument("| Invalid input!");
                 if (choice != 0 and (choice < 1 or choice > 4))
-                    throw std::out_of_range("Number must be between 1 and 4!");
+                    throw std::out_of_range("| Number must be between 1 and 4!");
             }
             catch (const exception& e) {
                 cout << "| Error! " << e.what() << '\n';
                 cin.clear();
                 cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
                 choice = -1;
-                cout << "| ";
-                RoundCout("...", 500, 0, true);
+                RoundCout("| Press enter to continue...", 5);
+                (void)_getch(); Clear();
             }
         } while (choice != 0 and (choice < 1 or choice > 4));
-    
-    
         Clear();
+
         switch (choice) {
         case 0:
-        case 4: RoundCout("| Thanks for playing!\n"); return 0;
+        case 4: RoundCout("| Thanks for playing!\n", 5); return 0;
         case 1: return 1;
-        case 2: ChoiceFile(); LoadFromFile(); break;
-        case 3: ChoiceFile(); SaveToFile(); break;
-        default:cout << "| Error!\n"; break;
+        case 2: { ChoiceFile(); LoadFromFile();
+            RoundCout("| Press enter to continue...", 5);
+            (void)_getch(); Clear(); return 1;
+        }
+        case 3: { ChoiceFile(); SaveToFile();
+            RoundCout("| Press enter to continue...", 5);
+            (void)_getch(); Clear(); return 1;
+        }
+        case 993: {
+            hero.AddResources(WOOD, 1000);
+            hero.AddResources(PLANKS, 1000);
+            hero.AddResources(COBBLESTONR, 1000);
+            hero.AddResources(COAL, 1000);
+            hero.AddResources(COPPER_ORE, 1000);
+            hero.AddResources(COPPER_INGOT, 1000);
+            hero.AddResources(IRON_ORE, 1000);
+            hero.AddResources(IRON_INGOT, 1000);
+            hero.AddResources(GOLD_ORE, 1000);
+            hero.AddResources(GOLD_INGOT, 1000);
+            hero.AddResources(DIAMONDS, 1000);
+
+            hero.addCoins(100000);
+            RoundCout("| Secret code activated!\n", 5);
+            RoundCout("| Press enter to continue...", 5);
+            (void)_getch(); Clear();
+        }
+        default: cout << "| Error!\n"; break;
         }
         cout << "| Press enter to continue...";
         (void)_getch();
         Clear();
     }
 }
+
+
+// Ends there my rewiev // Ends there my rewiev
+// Ends there my rewiev // Ends there my rewiev
+// Ends there my rewiev // Ends there my rewiev
+
+
 // Just a comment for better readability
 int Game::mainMenu() {
     int choice = 0;

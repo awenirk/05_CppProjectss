@@ -44,7 +44,8 @@ void Crafting::craft() {
             hero.addXpToHero(5);
             cout << "| Crafted 4 planks!\n";
         }
-        else { cout << "| Not enough resources!\n"; } return;
+        else { cout << "| Not enough resources!\n"; }
+        return;
     }
     case 2: {
         cout << "| -=-=-=-=-=-=-  Swords:  -=-=-=-=-=-\n";
@@ -54,6 +55,7 @@ void Crafting::craft() {
         cout << "| 4. Iron sword            <- 2 planks, 5 iron ingot\n";
         cout << "| 5. Gold sword            <- 2 planks, 5 gold ingot\n";
         cout << "| 6. Diamond sword         <- 3 planks, 7 diamonds\n";
+        cout << "| 0. Exit\n";
         do {
             cout << "| Enter your choice: ";
             try {
@@ -73,8 +75,8 @@ void Crafting::craft() {
         } while (CraftChoice2 != 0 and (CraftChoice2 < 1 or CraftChoice2 > 6));
 
         switch (CraftChoice2) {
-        case 0: return;
-        case 1:
+        case 0: Clear(); return;
+        case 1: {
             if (HasResource(PLANKS, 2) and HasResource(WOOD, 2)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(WOOD, 2);
@@ -82,8 +84,14 @@ void Crafting::craft() {
                 hero.addXpToHero(15);
                 cout << "| Crafted 1 Wooden sword!\n";
             }
-            else { cout << "| Not enough resources!\n"; } break;
-        case 2:
+            else {
+                Clear();
+                cout << "| Not enough resources!\n";
+
+            }
+            break;
+        }
+        case 2: {
             if (HasResource(PLANKS, 2) and HasResource(COBBLESTONR, 3)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(COBBLESTONR, 3);
@@ -91,8 +99,10 @@ void Crafting::craft() {
                 hero.addXpToHero(20);
                 cout << "| Crafted 1 Stone sword!\n";
             }
-            else { cout << "| Not enough resources!\n"; } break;
-        case 3:
+            else { cout << "| Not enough resources!\n"; }
+            break;
+        }
+        case 3: {
             if (HasResource(PLANKS, 2) and HasResource(COPPER_INGOT, 3)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(COPPER_INGOT, 3);
@@ -100,8 +110,10 @@ void Crafting::craft() {
                 hero.addXpToHero(25);
                 cout << "| Crafted 1 Copper sword!\n";
             }
-            else { cout << "| Not enough resources!\n"; } break;
-        case 4:
+            else { cout << "| Not enough resources!\n"; }
+            break;
+        }
+        case 4: {
             if (HasResource(PLANKS, 2) and HasResource(IRON_INGOT, 5)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(IRON_INGOT, 5);
@@ -109,8 +121,10 @@ void Crafting::craft() {
                 hero.addXpToHero(30);
                 cout << "| Crafted 1 Iron sword!\n";
             }
-            else { cout << "| Not enough resources!\n"; } break;
-        case 5:
+            else { cout << "| Not enough resources!\n"; }
+            break;
+        }
+        case 5: {
             if (HasResource(PLANKS, 2) and HasResource(GOLD_INGOT, 5)) {
                 hero.UseResources(PLANKS, 2);
                 hero.UseResources(GOLD_INGOT, 5);
@@ -118,8 +132,10 @@ void Crafting::craft() {
                 hero.addXpToHero(40);
                 cout << "| Crafted 1 Gold sword!\n";
             }
-            else { cout << "| Not enough resources!\n"; } break;
-        case 6:
+            else { cout << "| Not enough resources!\n"; }
+            break;
+        }
+        case 6: {
             if (HasResource(PLANKS, 3) and HasResource(DIAMONDS, 7)) {
                 hero.UseResources(PLANKS, 3);
                 hero.UseResources(DIAMONDS, 7);
@@ -127,7 +143,9 @@ void Crafting::craft() {
                 hero.addXpToHero(50);
                 cout << "| Crafted 1 Diamond sword!\n";
             }
-            else { cout << "| Not enough resources!\n"; } break;
+            else { cout << "| Not enough resources!\n"; }
+            break;
+        }
         default: break;
         }
         break;
@@ -140,6 +158,7 @@ void Crafting::craft() {
         cout << "| 4. Iron pickaxe       <- 3 planks, 7 iron ingot\n";
         cout << "| 5. Gold pickaxe       <- 3 planks, 7 gold ingot\n";
         cout << "| 6. Diamond pickaxe    <- 4 planks, 9 diamonds\n";
+        cout << "| 0. Exit\n";
         do {
             cout << "| Enter your choice: ";
             try {
@@ -159,7 +178,7 @@ void Crafting::craft() {
         } while (CraftChoice2 != 0 and (CraftChoice2 < 1 or CraftChoice2 > 6));
 
         switch (CraftChoice2) {
-        case 0: return;
+        case 0: Clear(); return;
         case 1:
             if (HasResource(PLANKS, 2) and HasResource(WOOD, 3)) {
                 hero.UseResources(PLANKS, 2);
@@ -226,6 +245,7 @@ void Crafting::craft() {
         cout << "| 4. Iron axe            <- 3 planks, 7 iron ingot\n";
         cout << "| 5. Gold axe            <- 3 planks, 7 gold ingot\n";
         cout << "| 6. Diamond axe         <- 4 planks, 9 diamonds\n";
+        cout << "| 0. Exit\n";
         do {
             cout << "| Enter your choice: ";
             try {
@@ -245,7 +265,7 @@ void Crafting::craft() {
         } while (CraftChoice2 != 0 and (CraftChoice2 < 1 or CraftChoice2 > 6));
 
         switch (CraftChoice2) {
-        case 0: return;
+        case 0: Clear(); return;
         case 1:
             if (HasResource(PLANKS, 3) and HasResource(WOOD, 3)) {
                 hero.UseResources(PLANKS, 3);
@@ -312,6 +332,7 @@ void Crafting::craft() {
         cout << "| 4. Iron armor          <- 5 planks, 15 iron ingot\n";
         cout << "| 5. Gold armor          <- 5 planks, 20 gold ingot\n";
         cout << "| 6. Diamond armor       <- 5 planks, 25 diamonds\n";
+        cout << "| 0. Exit\n";
         do {
             cout << "| Enter your choice: ";
             try {
@@ -331,7 +352,7 @@ void Crafting::craft() {
         } while (CraftChoice2 != 0 and (CraftChoice2 < 1 or CraftChoice2 > 6));
 
         switch (CraftChoice2) {
-        case 0: return;
+        case 0: Clear(); return;
         case 1:
             if (HasResource(PLANKS, 5) and HasResource(WOOD, 10)) {
                 hero.UseResources(PLANKS, 5);
