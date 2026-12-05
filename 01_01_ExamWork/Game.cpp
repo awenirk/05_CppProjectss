@@ -102,9 +102,9 @@ int Game::startMenu() {
 }
 
 
-// Ends there my rewiev // Ends there my rewiev
-// Ends there my rewiev // Ends there my rewiev
-// Ends there my rewiev // Ends there my rewiev
+// Ends there my review // Ends there my review
+// Ends there my review // Ends there my review
+// Ends there my review // Ends there my review
 
 
 // Just a comment for better readability
